@@ -1,0 +1,112 @@
+# Panel de administración de la web de RAW (Decap CMS)
+# Repositorio de GitHub donde vive la web
+backend:
+  name: github
+  repo: daviidportillo22/raw-web
+  branch: main
+  commit_messages:
+    update: "Actualizo {{slug}} desde el panel"
+    uploadMedia: "Subo {{path}}"
+
+locale: es
+site_url: /
+display_url: /
+logo_url: /img/wordmark.png
+
+# Donde se guardan las fotos y videos que subís desde el panel
+media_folder: media
+public_folder: media
+
+collections:
+  - name: web
+    label: Contenido de la web
+    editor:
+      preview: false
+    files:
+      - name: banner
+        label: Banner principal
+        file: content/banner.json
+        fields:
+          - { name: titulo, label: Titular, widget: string }
+          - { name: bajada, label: Bajada, widget: text }
+          - name: video
+            label: Video de fondo (horizontal)
+            widget: file
+            required: false
+            media_folder: /media/videos
+            public_folder: media/videos
+            hint: "mp4 sin audio, de 10 a 20 segundos, 1080p. Si queda vacío se alternan las imágenes."
+          - name: videoMovil
+            label: Video para celular (vertical, opcional)
+            widget: file
+            required: false
+            media_folder: /media/videos
+            public_folder: media/videos
+          - { name: poster, label: Imagen de carga (póster), widget: image, required: false, hint: "Se ve mientras carga el video." }
+          - name: imagenes
+            label: Imágenes del banner
+            label_singular: imagen
+            widget: list
+            summary: "{{fields.credito}}"
+            hint: "Se alternan con un fundido cuando no hay video. Usá fotogramas horizontales."
+            fields:
+              - { name: foto, label: Imagen, widget: image }
+              - { name: credito, label: Crédito (opcional), widget: string, required: false }
+
+      - name: videoclips
+        label: Videoclips
+        file: content/videoclips.json
+        fields:
+          - { name: playlist, label: Lista de YouTube (link o ID), widget: string, hint: "La sección «La lista completa» se actualiza sola desde esta lista." }
+          - name: items
+            label: Videoclips
+            label_singular: videoclip
+            widget: list
+            summary: "{{fields.titulo}} — {{fields.artista}}"
+            hint: "Arrastrá para cambiar el orden. El primero marcado como destacado se muestra grande."
+            fields:
+              - { name: yt, label: Link de YouTube, widget: string, required: false }
+              - { name: titulo, label: Título, widget: string }
+              - { name: artista, label: Artista o marca, widget: string, required: false }
+              - { name: anio, label: Año, widget: string, required: false }
+              - { name: rol, label: Tu rol, widget: string, required: false, default: "Dirección" }
+              - { name: destacado, label: Destacado, widget: boolean, required: false, default: false }
+              - { name: foto, label: Imagen propia (opcional), widget: image, required: false, hint: "Si queda vacía se usa la miniatura de YouTube." }
+
+      - name: redes
+        label: Contenido para redes
+        file: content/redes.json
+        fields:
+          - name: items
+            label: Videos para redes
+            label_singular: video
+            widget: list
+            summary: "{{fields.titulo}} — {{fields.cliente}}"
+            hint: "Videos verticales de menos de 1 minuto. La sección aparece en la web cuando hay al menos uno."
+            fields:
+              - name: video
+                label: Video vertical
+                widget: file
+                media_folder: /media/videos
+                public_folder: media/videos
+                hint: "mp4 vertical (9:16), menos de 1 minuto, exportado liviano."
+              - { name: titulo, label: Título, widget: string }
+              - { name: cliente, label: Influencer, marca o evento, widget: string, required: false }
+              - { name: tipo, label: Tipo, widget: select, options: ["Influencers", "Marcas", "Eventos"], default: "Marcas" }
+              - { name: poster, label: Portada (opcional), widget: image, required: false }
+
+      - name: cortos
+        label: Cortometrajes
+        file: content/cortos.json
+        fields:
+          - name: items
+            label: Cortometrajes
+            label_singular: cortometraje
+            widget: list
+            summary: "{{fields.titulo}} ({{fields.anio}})"
+            fields:
+              - { name: yt, label: Link de YouTube (opcional), widget: string, required: false }
+              - { name: titulo, label: Título, widget: string }
+              - { name: anio, label: Año, widget: string, required: false }
+              - { name: sinopsis, label: Sinopsis, widget: text, required: false }
+              - { name: foto, label: Imagen (opcional), widget: image, required: false }
