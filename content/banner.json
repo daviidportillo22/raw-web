@@ -1,0 +1,33 @@
+{
+  "titulo": "Imágenes con intención.",
+  "bajada": "Dirigimos, filmamos y editamos videoclips y contenido para artistas y marcas que necesitan una imagen propia.",
+  "video": "",
+  "videoMovil": "",
+  "poster": "img/f-smoke.webp",
+  "imagenes": [
+    {
+      "foto": "img/f-smoke.webp",
+      "credito": ""
+    },
+    {
+      "foto": "img/f-conq99.webp",
+      "credito": "Conquistarte — Rakson, Lourdes (2026)"
+    },
+    {
+      "foto": "img/f-bubbles.webp",
+      "credito": "Inspired Spider — Rahoz (2026)"
+    },
+    {
+      "foto": "img/f-couple.webp",
+      "credito": ""
+    },
+    {
+      "foto": "img/f-band.webp",
+      "credito": "Inspired Spider — Rahoz (2026)"
+    },
+    {
+      "foto": "img/f-hands.webp",
+      "credito": ""
+    }
+  ]
+}

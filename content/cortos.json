@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "yt": "",
+      "titulo": "Más Allá Del Sol",
+      "anio": "2025",
+      "sinopsis": "Un joven marcado por la adicción al alcohol y la muerte de su padre atraviesa una crisis en soledad, entre recuerdos fragmentados y preguntas sobre la culpa, la herencia familiar y la búsqueda de sentido.",
+      "foto": ""
+    },
+    {
+      "yt": "",
+      "titulo": "Nuestro Fuego Interno",
+      "anio": "2024",
+      "sinopsis": "Un pirómano con rasgos psicópatas comienza a sentirse atraído por la mejor amiga de su novia. Mientras intenta reprimir sus impulsos, la línea entre el amor y la obsesión se desdibuja peligrosamente.",
+      "foto": ""
+    },
+    {
+      "yt": "",
+      "titulo": "A los 18",
+      "anio": "2024",
+      "sinopsis": "Un joven recuerda el último verano con sus amigos a los 18 años, mientras enfrenta la ausencia de quienes perdió y una adultez alienante, absorbida por el sistema.",
+      "foto": ""
+    },
+    {
+      "yt": "",
+      "titulo": "Mi amor también se ahoga",
+      "anio": "2023",
+      "sinopsis": "Un joven pasa un fin de semana de verano en la casa de su novia, convencido de vivir una relación ideal, hasta que conversaciones cotidianas dejan al descubierto la desconexión emocional entre ambos.",
+      "foto": "img/corto-miamor.webp"
+    }
+  ]
+}
