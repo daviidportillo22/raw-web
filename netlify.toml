@@ -1,0 +1,10 @@
+# Sitio estático: no hay paso de compilación.
+[build]
+  publish = "."
+  command = ""
+
+# Los datos se leen siempre frescos para que los cambios del panel se vean enseguida.
+[[headers]]
+  for = "/content/*"
+  [headers.values]
+    Cache-Control = "no-cache"

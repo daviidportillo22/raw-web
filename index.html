@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAW Audiovisual</title>
+<meta name="description" content="RAW es un estudio audiovisual de Buenos Aires. Dirección, fotografía, montaje y color para videoclips, cortometrajes y contenido para marcas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE estudio de cine independiente: seguro, sobrio, con pulso de rodaje
+   IDEA la página se comporta como un monitor de cámara: REC, timecode, cuadros cinemascope
+   PICTURE el hero es una secuencia de planos reales de RAW en 2.39:1 con fundidos lentos
+   COLOUR negro de base, blanco para leer, lima #C1FF00 en un solo elemento por pantalla
+   TYPE Archivo Black para titulares, DM Sans para texto
+   LAYOUT laptop: hero a pantalla completa, grillas de 3; celular: todo en una columna, menú a pantalla completa */
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--mute:#a0a0a0;--line:#262626;--panel:#0d0d0d;--lime:#c1ff00;--disp:"Archivo Black","Arial Black",Impact,sans-serif;--text:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,18px)}
+.band{padding-block:clamp(64px,9vw,128px)}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.02;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h2{font-size:clamp(38px,6vw,76px)}
+h3{font-size:clamp(20px,2vw,24px);letter-spacing:-.01em}
+p{margin:0}
+.lead{font-size:clamp(18px,1.6vw,21px);color:#d9d9d9;max-width:36em}
+.small{font-size:14px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:48px;padding:0 22px;border-radius:0;font:600 16px/1 var(--text);text-decoration:none;border:1px solid #fff;transition:background .25s,color .25s,transform .25s}
+.btn:hover{background:#fff;color:#000}
+.btn.lime{background:var(--lime);border-color:var(--lime);color:#000}
+.btn.lime:hover{background:#fff;border-color:#fff}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.btn .ar{transition:transform .25s}.btn:hover .ar{transform:translateX(4px)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px max(5vw,18px);transition:background .3s,backdrop-filter .3s}
+.nav.solid{background:rgba(0,0,0,.82);backdrop-filter:blur(10px)}
+.nav .logo img{height:30px;width:auto}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;align-items:center}
+.nav ul a{text-decoration:none;font-weight:500;font-size:15px;opacity:.85}
+.nav ul a:hover{opacity:1}
+.nav .btn{min-height:42px;padding:0 16px;font-size:15px}
+.burger{display:none;background:none;border:0;color:#fff;width:48px;height:48px;padding:12px;cursor:pointer}
+.burger span{display:block;height:2px;background:#fff;margin:6px 0;transition:transform .3s,opacity .3s}
+.menu-open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.menu-open .burger span:nth-child(2){opacity:0}
+.menu-open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;padding-top:128px}
+.reel{position:absolute;inset:0}
+.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.6s ease}
+.reel img.on{opacity:1;animation:push 7s linear forwards}
+@keyframes push{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.25) 55%,rgba(0,0,0,.92) 100%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.hud{position:absolute;z-index:2;inset:84px max(5vw,18px) auto;display:flex;justify-content:space-between;gap:12px;font:600 13px/1 var(--text);letter-spacing:.04em}
+.rec{display:flex;align-items:center;gap:8px}
+.rec i{width:10px;height:10px;border-radius:50%;background:#ff2d2d;animation:blink 1.2s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.tc{font-variant-numeric:tabular-nums}
+.frame{position:absolute;z-index:2;inset:70px max(5vw,18px) 24px;border:1px solid rgba(255,255,255,.22);pointer-events:none}
+.frame::before,.frame::after{content:"";position:absolute;width:22px;height:22px;border:2px solid #fff}
+.frame::before{top:-2px;left:-2px;border-right:0;border-bottom:0}
+.frame::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
+.hero-in{position:relative;z-index:3;padding-bottom:clamp(48px,8vh,96px)}
+.hero .mark{width:min(460px,62vw,46vh);margin-bottom:clamp(14px,3vh,28px)}
+.hero h1{font-size:clamp(40px,min(7.4vw,11vh),104px);margin-bottom:clamp(12px,2.4vh,20px)}
+.hero .lead{margin-bottom:clamp(18px,3.4vh,30px)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.credit{position:absolute;z-index:3;right:max(5vw,18px);bottom:40px;font-size:13px;color:#cfcfcf;text-align:right;max-width:44vw}
+
+/* marquee */
+.marq{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0}
+.marq div{display:inline-flex;gap:48px;padding-right:48px;animation:slide 32s linear infinite;font:400 clamp(22px,3vw,34px)/1 var(--disp);letter-spacing:-.01em}
+.marq span{display:inline-flex;align-items:center;gap:48px}
+.marq span::after{content:"";width:12px;height:12px;border-radius:50%;background:#fff}
+@keyframes slide{to{transform:translateX(-100%)}}
+
+/* section heads */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.head p{color:var(--mute);justify-self:end;max-width:30em}
+
+/* videoclips */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}
+.card{display:block;text-decoration:none}
+.shot{position:relative;overflow:hidden;aspect-ratio:16/9;background:#111;margin-bottom:16px}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s}
+.card:hover .shot img{transform:scale(1.06)}
+.shot .yr{position:absolute;left:12px;top:10px;font:600 13px/1 var(--text);background:rgba(0,0,0,.6);padding:6px 8px}
+.card h3{margin-bottom:6px}
+.card .who{color:#d9d9d9;font-weight:500}
+.card .role{display:block;margin-top:8px;font-size:14px;color:var(--mute)}
+.card.feat{grid-column:span 2}
+.card.feat .shot{aspect-ratio:2.39/1}
+
+.card{cursor:pointer;background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit;width:100%}
+.shot .play{position:absolute;inset:auto 12px 12px auto;width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.7);display:grid;place-items:center;transition:background .25s,transform .25s}
+.shot .play::before{content:"";border-left:13px solid #fff;border-block:8px solid transparent;margin-left:4px}
+.card:hover .play{background:#fff;transform:scale(1.08)}.card:hover .play::before{border-left-color:#000}
+.shot.noimg{display:grid;place-items:center;background:radial-gradient(120% 90% at 30% 20%,#161616,#050505)}
+.shot.noimg::after{content:attr(data-t);font:400 clamp(22px,2.6vw,34px)/1.05 var(--disp);color:#3a3a3a;text-align:center;padding:16px;letter-spacing:-.02em}
+.shot.noimg img{display:none}
+.more{margin-top:40px;display:flex;justify-content:center}
+.hide{display:none!important}
+.pl{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,4vw,56px);align-items:center}
+.pl .vid{position:relative;aspect-ratio:16/9;background:#0d0d0d;border:1px solid var(--line)}
+.pl iframe,.lb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pl .vid a{position:absolute;inset:0;display:grid;place-items:center;text-decoration:none;color:var(--mute);font-size:15px;z-index:0}
+.pl iframe{z-index:1}
+.lb{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.92);display:grid;place-items:center;padding:max(4vw,16px);opacity:0;pointer-events:none;transition:opacity .3s}
+.lb.open{opacity:1;pointer-events:auto}
+.lb-in{width:min(1100px,100%);display:grid;gap:14px}
+.lb .vid{position:relative;aspect-ratio:16/9;background:#000}
+.lb-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+.lb-bar b{font:400 clamp(20px,2.4vw,28px)/1.1 var(--disp)}
+.lb-x{position:absolute;top:14px;right:14px;width:48px;height:48px;border:1px solid #fff;background:#000;color:#fff;font-size:22px;cursor:pointer}
+@media(max-width:900px){.pl{grid-template-columns:minmax(0,1fr)}}
+
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* redes */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chips button{min-height:40px;padding:0 16px;border:1px solid #444;background:none;color:#ddd;font:600 14px/1 var(--text);cursor:pointer;border-radius:999px}
+.chips button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.reels{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
+.reels::-webkit-scrollbar{display:none}
+.reel-c{flex:0 0 clamp(180px,22vw,260px);scroll-snap-align:start;background:none;border:0;padding:0;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.reel-c .v{position:relative;aspect-ratio:9/16;background:#111;overflow:hidden;margin-bottom:10px}
+.reel-c video,.reel-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.reel-c:hover video,.reel-c:hover img{transform:scale(1.04)}
+.reel-c .dur{position:absolute;right:10px;top:10px;font:600 12px/1 var(--text);background:rgba(0,0,0,.6);padding:5px 7px}
+.reel-c .tp{position:absolute;left:10px;bottom:10px;font:600 12px/1 var(--text);background:#fff;color:#000;padding:5px 8px}
+.reel-c b{display:block;font:400 18px/1.15 var(--disp);letter-spacing:-.01em}
+.reel-c span.c{font-size:14px;color:var(--mute)}
+.lb.vert .lb-in{width:min(420px,100%)}
+.lb.vert .vid{aspect-ratio:9/16;max-height:78vh;margin:0 auto;width:100%}
+.lb video{position:absolute;inset:0;width:100%;height:100%;background:#000}
+
+/* film strip */
+.strip-h{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
+.navbtns{display:flex;gap:8px}
+.navbtns button{width:48px;height:48px;border:1px solid #fff;background:none;color:#fff;font-size:20px;cursor:pointer;transition:background .2s,color .2s}
+.navbtns button:hover{background:#fff;color:#000}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:max(5vw,18px);scroll-padding-inline:max(5vw,18px)}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:0 0 min(78vw,860px);margin:0;scroll-snap-align:start}
+.strip img{width:100%;aspect-ratio:2.39/1;object-fit:cover}
+.strip figcaption{margin-top:10px;font-size:14px;color:var(--mute)}
+
+/* cortos */
+.films{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line)}
+.film{background:#000;padding:clamp(22px,3vw,36px);display:grid;gap:14px;align-content:start}
+.film .shot{margin:0 0 6px}
+.film .yr{font-weight:600;font-size:14px;color:var(--mute)}
+.film h3{font-size:clamp(24px,2.6vw,32px)}
+.film p{color:#cfcfcf;font-size:16px}
+.film .tt{aspect-ratio:16/9;display:grid;place-items:center;border:1px solid var(--line);font:400 clamp(28px,4vw,48px)/1 var(--disp);color:#333;background:radial-gradient(120% 90% at 30% 20%,#141414,#050505);text-align:center;padding:12px;letter-spacing:-.02em}
+
+/* servicios */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.svc article{border-top:2px solid #fff;padding-top:22px;display:grid;gap:14px;align-content:start}
+.svc ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:#d9d9d9}
+.svc li{padding-left:18px;position:relative}
+.svc li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:1px;background:#fff}
+.price{font:400 clamp(30px,3.4vw,44px)/1 var(--disp);white-space:nowrap}
+.price small{display:block;font:500 14px/1.4 var(--text);color:var(--mute);margin-bottom:6px}
+.price.ask{font-size:clamp(22px,2.2vw,28px)}
+.offer{background:var(--panel);border:1px solid var(--line);padding:clamp(22px,3vw,32px);margin-top:36px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.offer h3{font-size:clamp(26px,3vw,38px)}
+
+/* proceso */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));counter-reset:s}
+.steps div{padding:24px 20px 0 0;border-top:1px solid var(--line);position:relative}
+.steps div::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;background:#fff;border-radius:50%}
+.steps b{display:block;font:400 22px/1.1 var(--disp);margin-bottom:10px}
+.steps p{color:#cfcfcf;font-size:16px}
+
+/* estudio */
+.studio{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:start}
+.studio .pic{position:sticky;top:96px}
+.studio .pic img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.studio .txt{display:grid;gap:22px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:12px}
+.cols h4{margin:0 0 10px;font:600 15px/1.2 var(--text);color:#fff}
+.cols ul{margin:0;padding:0;list-style:none;font-size:15px;color:var(--mute);display:grid;gap:4px}
+
+/* contacto */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
+.contact .fangs{width:120px;margin-bottom:28px;animation:bite 4s ease-in-out infinite}
+@keyframes bite{0%,86%,100%{transform:scaleY(1)}90%{transform:scaleY(.82)}94%{transform:scaleY(1.04)}}
+.ways{display:grid;gap:2px;margin-top:28px;background:var(--line)}
+.ways a{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#000;padding:18px 0;text-decoration:none;font-weight:600;font-size:18px}
+.ways a span{color:var(--mute);font-weight:500;font-size:15px}
+form{display:grid;gap:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{font:16px/1.4 var(--text);color:#fff;background:#0d0d0d;border:1px solid #333;border-radius:0;padding:13px 14px;width:100%}
+textarea{min-height:120px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+
+footer{border-top:1px solid var(--line);padding:40px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+footer img{height:34px;width:auto}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .card.feat{grid-column:span 2}
+ .svc{grid-template-columns:minmax(0,1fr)}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 0}
+ .studio,.contact{grid-template-columns:minmax(0,1fr)}
+ .studio .pic{position:static}
+ .studio .pic img{aspect-ratio:16/10}
+ .nav.solid{backdrop-filter:none;background:rgba(0,0,0,.94)}
+ .nav ul{position:fixed;inset:0;height:100vh;height:100dvh;background:#000;flex-direction:column;justify-content:center;gap:26px;transform:translateY(-100%);visibility:hidden;transition:transform .45s cubic-bezier(.7,0,.2,1),visibility 0s .45s}
+ .menu-open .nav ul{visibility:visible;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+ .nav ul a{font:400 34px/1 var(--disp);opacity:1}
+ .menu-open .nav ul{transform:none}
+ .burger{display:block;position:relative;z-index:2}
+ .nav .logo{position:relative;z-index:2}
+ .credit{display:none}
+}
+@media(max-width:600px){
+ body{font-size:16px}
+ .grid,.films,.cols,.two{grid-template-columns:minmax(0,1fr)}
+ .card.feat{grid-column:auto}
+ .card.feat .shot{aspect-ratio:16/9}
+ .head{grid-template-columns:minmax(0,1fr)}
+ .head p{justify-self:start}
+ .steps{grid-template-columns:minmax(0,1fr)}
+ .hud .lab{display:none}
+ .frame{inset:64px 12px 12px}
+ .strip figure{flex-basis:86vw}
+ .strip img{aspect-ratio:16/9}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .js .rv{opacity:1;transform:none}
+ html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<header class="nav" id="nav">
+ <a class="logo" href="#inicio" aria-label="RAW Audiovisual, inicio"><img src="img/wordmark.png" alt="RAW content for social media"></a>
+ <ul id="menu">
+  <li><a href="#trabajos">Videoclips</a></li>
+  <li id="navRedes"><a href="#redes">Redes</a></li>
+  <li><a href="#cortos">Cortometrajes</a></li>
+  <li><a href="#servicios">Servicios</a></li>
+  <li><a href="#estudio">Estudio</a></li>
+  <li><a class="btn" href="#contacto">Hablemos <span class="ar">→</span></a></li>
+ </ul>
+ <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+ <div class="reel" id="reel" aria-hidden="true"></div>
+ <div class="frame" aria-hidden="true"></div>
+ <div class="hud" aria-hidden="true"><span class="rec"><i></i>REC <span class="lab">&nbsp; Estudio audiovisual — Buenos Aires</span></span><span class="tc" id="tc">00:00:00:00</span></div>
+ <div class="wrap hero-in">
+  <img class="mark rv" src="img/wordmark.png" alt="RAW">
+  <h1 class="rv" id="heroT">Imágenes con intención.</h1>
+  <p class="lead rv" id="heroS">Dirigimos, filmamos y editamos videoclips y contenido para artistas y marcas que necesitan una imagen propia.</p>
+  <div class="cta rv">
+   <a class="btn lime" href="https://wa.me/5491127790355?text=Hola%20RAW%2C%20quiero%20contarles%20un%20proyecto." target="_blank" rel="noopener">Hablemos de tu proyecto <span class="ar">→</span></a>
+   <a class="btn" href="#trabajos">Ver trabajos</a>
+  </div>
+ </div>
+ <p class="credit" id="credit" aria-live="polite"></p>
+</section>
+
+<div class="marq" aria-hidden="true"><div><span>Videoclips</span><span>Dirección de fotografía</span><span>Montaje</span><span>Color</span><span>Cortometrajes</span><span>Contenido para marcas</span></div><div><span>Videoclips</span><span>Dirección de fotografía</span><span>Montaje</span><span>Color</span><span>Cortometrajes</span><span>Contenido para marcas</span></div></div>
+
+<section class="band" id="trabajos">
+ <div class="wrap">
+  <div class="head"><h2 class="rv">Videoclips</h2><p class="rv">Dirección, fotografía, montaje y color. Tocá un trabajo para verlo acá mismo.</p></div>
+  <div class="grid" id="clips"></div>
+  <div class="more"><button class="btn" type="button" id="moreBtn">Ver todos los trabajos</button></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0" aria-labelledby="lista">
+ <div class="wrap pl">
+  <div><h2 id="lista" class="rv" style="font-size:clamp(28px,3.4vw,44px);margin-bottom:16px">La lista completa</h2><p class="rv" style="color:#cfcfcf;margin-bottom:22px">Todos los videoclips dirigidos por David Portillo, en orden. La lista se actualiza sola cada vez que sumamos un trabajo en YouTube.</p><a class="btn rv" id="plLink" href="#" target="_blank" rel="noopener">Abrir en YouTube <span class="ar">↗</span></a></div>
+  <div class="vid rv" id="plVid"><a id="plFallback" href="#" target="_blank" rel="noopener">Ver la lista en YouTube ↗</a></div>
+ </div>
+</section>
+
+<section class="band" id="redes" style="background:#070707">
+ <div class="wrap">
+  <div class="head"><h2 class="rv">Contenido para redes</h2><p class="rv">Piezas cortas para influencers, marcas y eventos. Pensadas para frenar el scroll en menos de un minuto.</p></div>
+  <div class="chips" id="chips" role="group" aria-label="Filtrar por tipo"></div>
+  <div class="reels" id="reels"></div>
+  <div class="strip-h" style="margin:18px 0 0;justify-content:flex-end"><div class="navbtns"><button type="button" id="rPrev" aria-label="Anteriores">←</button><button type="button" id="rNext" aria-label="Siguientes">→</button></div></div>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="planos">
+ <div class="wrap strip-h"><h2 id="planos" class="rv" style="font-size:clamp(28px,3.4vw,44px)">Del rodaje al corte final</h2>
+  <div class="navbtns"><button type="button" id="prev" aria-label="Plano anterior">←</button><button type="button" id="next" aria-label="Plano siguiente">→</button></div></div>
+ <div class="strip" id="strip" tabindex="0" aria-label="Fotogramas de trabajos de RAW"></div>
+</section>
+
+<section class="band" id="cortos" style="background:#070707">
+ <div class="wrap">
+  <div class="head"><h2 class="rv">Cortometrajes</h2><p class="rv">Dirección y obra autoral. Historias chicas, filmadas de cerca.</p></div>
+  <div class="films" id="films"></div>
+ </div>
+</section>
+
+<section class="band" id="servicios">
+ <div class="wrap">
+  <div class="head"><h2 class="rv">Servicios</h2><p class="rv">Concepto, rodaje, montaje y color bajo una misma mirada. Sumamos el equipo que cada proyecto necesita.</p></div>
+  <div class="svc">
+   <article class="rv"><h3>Música</h3><ul><li>Videoclips con concepto y dirección</li><li>Visualizers</li><li>Dirección de fotografía y color para terceros</li></ul><p class="price ask"><small>Videoclip con dirección</small>A medida</p></article>
+   <article class="rv"><h3>Marcas</h3><ul><li>Abonos mensuales de contenido</li><li>Campañas para redes</li><li>Fitness, suplementos y lifestyle</li></ul><p class="price ask"><small>Planificamos, filmamos y editamos</small>A medida</p></article>
+   <article class="rv"><h3>Postproducción</h3><ul><li>Montaje</li><li>Colorización</li><li>Entregas listas para cada plataforma</li></ul><p class="price ask"><small>Para productoras y agencias</small>A medida</p></article>
+  </div>
+  <div class="offer rv">
+   <div><p class="small" style="margin-bottom:8px">Para artistas que quieren lanzar ya</p><h3>Videoclip One Shot</h3><p style="color:#cfcfcf;margin-top:8px">Filmación en 4K · Edición y color cinematográfico · Listo en menos de 5 días</p></div>
+   <div style="display:grid;gap:14px;justify-items:start"><p class="price"><small>desde</small>$190.000</p><a class="btn lime" href="https://wa.me/5491127790355?text=Hola%20RAW%2C%20quiero%20reservar%20un%20Videoclip%20One%20Shot." target="_blank" rel="noopener">Reservar fecha <span class="ar">→</span></a></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0" aria-labelledby="proc">
+ <div class="wrap">
+  <h2 id="proc" class="rv" style="font-size:clamp(28px,3.4vw,44px);margin-bottom:40px">Una idea. Una dirección. Una imagen.</h2>
+  <div class="steps">
+   <div class="rv"><b>Concepto</b><p>Escribimos la idea y armamos referencias antes de prender la cámara.</p></div>
+   <div class="rv"><b>Producción</b><p>Locación, equipo y plan de rodaje. Filmamos con el equipo que hace falta.</p></div>
+   <div class="rv"><b>Postproducción</b><p>Montaje y color con dos rondas de cambios.</p></div>
+   <div class="rv"><b>Entrega</b><p>Archivos listos para YouTube, Reels, TikTok y cada plataforma.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="estudio" style="background:#070707">
+ <div class="wrap studio">
+  <div class="pic rv"><img src="img/vc-adrenalina.webp" alt="Fotograma de Adrenalina Inusual, Adrian Zurita"></div>
+  <div class="txt">
+   <h2 class="rv">El estudio</h2>
+   <p class="lead rv">RAW es el estudio de David Portillo: director, director de fotografía, editor y colorista formado en la Universidad Nacional de las Artes.</p>
+   <p class="rv" style="color:#cfcfcf">Concepto, rodaje, montaje y color quedan bajo una misma mirada. En cada proyecto sumamos el equipo que hace falta: asistentes de cámara, luz, sonido, arte o edición. Trabajamos con artistas que necesitan una estética para su música y con marcas que necesitan contenido constante sin perder calidad.</p>
+   <p class="rv" style="color:#cfcfcf">El trabajo audiovisual del estudio participó en festivales como 7 Seconds, FestiHUR y Hack MAFIZ (Festival de Málaga).</p>
+   <div class="cols rv">
+    <div><h4>Oficio</h4><ul><li>Dirección y realización</li><li>Dirección de fotografía</li><li>Montaje y narrativa visual</li><li>Postproducción y color</li></ul></div>
+    <div><h4>Herramientas</h4><ul><li>DaVinci Resolve</li><li>Premiere Pro</li><li>After Effects</li><li>Photoshop · Illustrator</li></ul></div>
+    <div><h4>Digital</h4><ul><li>Contenido para redes</li><li>Meta Ads</li><li>Google Ads</li><li>Storytelling digital</li></ul></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="contacto">
+ <div class="wrap contact">
+  <div>
+   <img class="fangs" src="img/fangs.png" alt="">
+   <h2 class="rv">Contanos qué querés filmar.</h2>
+   <p class="lead rv" style="margin-top:18px">Respondemos con una propuesta y fechas disponibles.</p>
+   <div class="ways rv">
+    <a href="https://wa.me/5491127790355" target="_blank" rel="noopener">WhatsApp <span>+54 9 11 2779-0355</span></a>
+    <a href="https://www.instagram.com/raw.audiovisual_/" target="_blank" rel="noopener">Instagram <span>@raw.audiovisual_</span></a>
+   </div>
+  </div>
+  <form id="f" class="rv" novalidate>
+   <div class="two"><label for="n">Nombre<input id="n" name="n" autocomplete="name" placeholder="Cómo te llamás"></label>
+   <label for="t">Proyecto<select id="t" name="t"><option>Videoclip One Shot</option><option>Videoclip con dirección</option><option>Contenido para marca</option><option>Postproducción / color</option><option>Otro</option></select></label></div>
+   <div class="two"><label for="d">Fecha estimada<input id="d" name="d" type="month"></label>
+   <label for="a">Artista o marca<input id="a" name="a" placeholder="Nombre del proyecto"></label></div>
+   <label for="m">Contanos la idea<textarea id="m" name="m" placeholder="Canción, estilo, referencias, lo que tengas"></textarea></label>
+   <a class="btn lime" id="send" href="https://wa.me/5491127790355" target="_blank" rel="noopener" style="justify-content:center">Enviar por WhatsApp <span class="ar">→</span></a>
+   <p class="small">Se abre WhatsApp con tu mensaje armado. No guardamos datos en esta página.</p>
+  </form>
+ </div>
+</section>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Reproductor" aria-hidden="true">
+ <button class="lb-x" id="lbX" type="button" aria-label="Cerrar">✕</button>
+ <div class="lb-in"><div class="vid" id="lbVid"></div><div class="lb-bar"><div><b id="lbT"></b><p class="small" id="lbS"></p></div><a class="btn" id="lbYt" href="#" target="_blank" rel="noopener">Ver en YouTube <span class="ar">↗</span></a></div></div>
+</div>
+
+<footer>
+ <div class="wrap"><img src="img/wordmark.png" alt="RAW"><p class="small">© 2026 RAW Audiovisual · Estudio audiovisual en Buenos Aires</p></div>
+</footer>
+
+<script>
+(async()=>{
+const get=p=>fetch(p,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+const [bn,vc,rd,ct]=await Promise.all(['content/banner.json','content/videoclips.json','content/redes.json','content/cortos.json'].map(get));
+window.RAW_BANNER=bn||{};window.RAW_PLAYLIST=(vc&&vc.playlist)||'';window.RAW_VIDEOCLIPS=(vc&&vc.items)||[];window.RAW_REDES=(rd&&rd.items)||[];window.RAW_CORTOS=(ct&&ct.items)||[];
+{
+const CLIPS_OLD=[];
+const STRIP=[["f-conq99","Conquistarte — Rakson, Lourdes"],["f-bubbles","Inspired Spider — Rahoz"],["f-motos","Conquistarte — Rakson, Lourdes"],["f-band","Inspired Spider — Rahoz"],["f-conqtwins","Conquistarte — Rakson, Lourdes"],["f-couple","Reel del estudio"],["f-hands","Reel del estudio"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const ytId=v=>{v=String(v||'').trim();if(!v)return '';const m=v.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(v)?v:'')};
+const CLIPS=(window.RAW_VIDEOCLIPS||CLIPS_OLD).map(c=>({...c,id:ytId(c.yt)}));
+CLIPS.sort((x,y)=>(y.destacado?1:0)-(x.destacado?1:0));
+const FILMS=(window.RAW_CORTOS||[]).map(f=>({...f,id:ytId(f.yt)}));
+const thumb=c=>c.foto?c.foto:(c.id?`https://i.ytimg.com/vi/${c.id}/hqdefault.jpg`:'');
+const shot=(c,cls='')=>{const t=thumb(c);return `<div class="shot${t?'':' noimg'}" data-t="${esc(c.titulo)}">${t?`<img src="${esc(t)}" alt="Fotograma de ${esc(c.titulo)}" loading="lazy" onerror="this.parentNode.classList.add('noimg')">`:''}${c.anio?`<span class="yr">${esc(c.anio)}</span>`:''}${c.id?'<span class="play" aria-hidden="true"></span>':''}</div>`};
+const SHOW=7;
+document.getElementById('clips').innerHTML=CLIPS.map((c,k)=>`<${c.id?'button type="button"':'article'} class="card rv${c.destacado&&k===0?' feat':''}${k>=SHOW?' hide extra':''}" data-k="${k}">${shot(c)}<h3>${esc(c.titulo)}</h3><span class="who">${esc(c.artista||'')}</span><span class="role">${esc(c.rol||'')}</span></${c.id?'button':'article'}>`).join('');
+const mb=document.getElementById('moreBtn');
+if(CLIPS.length<=SHOW)mb.parentNode.remove();else mb.addEventListener('click',()=>{const open=mb.dataset.open!=='1';document.querySelectorAll('#clips .extra').forEach(e=>{e.classList.toggle('hide',!open);e.classList.add('in')});mb.dataset.open=open?'1':'0';mb.textContent=open?'Ver menos':'Ver todos los trabajos'});
+document.getElementById('films').innerHTML=FILMS.map((f,k)=>`<article class="film rv">${f.foto||f.id?`<${f.id?`button type="button" class="card" data-f="${k}"`:'div'}>${shot(f)}</${f.id?'button':'div'}>`:`<div class="tt" aria-hidden="true">${esc(f.titulo)}</div>`}<span class="yr">${esc(f.anio||'')}</span><h3>${esc(f.titulo)}</h3><p>${esc(f.sinopsis||'')}</p></article>`).join('');
+
+/* reproductor */
+const lb=document.getElementById('lb'),lbVid=document.getElementById('lbVid');
+const openLb=c=>{lbVid.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${c.id}?autoplay=1&rel=0" title="${esc(c.titulo)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;document.getElementById('lbT').textContent=c.titulo;document.getElementById('lbS').textContent=[c.artista,c.anio,c.rol].filter(Boolean).join(' · ');document.getElementById('lbYt').href='https://www.youtube.com/watch?v='+c.id;lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.getElementById('lbX').focus()};
+const openFile=(src,t,sub,poster)=>{lb.classList.add('vert');lbVid.innerHTML=`<video controls autoplay playsinline ${poster?`poster="${esc(poster)}"`:''} src="${esc(src)}"></video>`;document.getElementById('lbT').textContent=t||'';document.getElementById('lbS').textContent=sub||'';document.getElementById('lbYt').style.display='none';lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.getElementById('lbX').focus()};
+const closeLb=()=>{lb.classList.remove('open','vert');document.getElementById('lbYt').style.display='';lb.setAttribute('aria-hidden','true');lbVid.innerHTML=''};
+document.getElementById('clips').addEventListener('click',e=>{const b=e.target.closest('button.card');if(b)openLb(CLIPS[+b.dataset.k])});
+document.getElementById('films').addEventListener('click',e=>{const b=e.target.closest('button.card');if(b)openLb(FILMS[+b.dataset.f])});
+document.getElementById('lbX').addEventListener('click',closeLb);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))closeLb()});
+
+/* lista de YouTube */
+const PL=(m=>m?m[1]:String(window.RAW_PLAYLIST||'').trim())(String(window.RAW_PLAYLIST||'').match(/list=([\w-]+)/));
+if(PL){const u='https://www.youtube.com/playlist?list='+encodeURIComponent(PL);document.getElementById('plLink').href=u;document.getElementById('plFallback').href=u;
+ const ifr=document.createElement('iframe');ifr.loading='lazy';ifr.title='Lista de videoclips de RAW';ifr.allow='encrypted-media; picture-in-picture; fullscreen';ifr.allowFullscreen=true;ifr.src='https://www.youtube-nocookie.com/embed/videoseries?list='+encodeURIComponent(PL)+'&rel=0';document.getElementById('plVid').appendChild(ifr)}
+document.getElementById('strip').innerHTML=STRIP.map(([i,c])=>`<figure><img src="img/${i}.webp" alt="Fotograma: ${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('');
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach((el,k)=>{el.style.transitionDelay=(k%4)*70+'ms';io.observe(el)});
+setTimeout(()=>document.querySelectorAll('.hero .rv').forEach(el=>el.classList.add('in')),120);
+
+/* banner */
+const BN=window.RAW_BANNER||{};
+if(BN.titulo)document.getElementById('heroT').textContent=BN.titulo;
+if(BN.bajada)document.getElementById('heroS').textContent=BN.bajada;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reel=document.getElementById('reel'),cr=document.getElementById('credit');
+const mob=matchMedia('(max-width:700px)').matches;
+const vsrc=(mob&&BN.videoMovil)?BN.videoMovil:BN.video;
+const imgs=(BN.imagenes&&BN.imagenes.length?BN.imagenes:[{foto:'img/f-smoke.webp'}]).filter(x=>x&&x.foto);
+const slideshow=()=>{reel.innerHTML=imgs.map((x,k)=>`<img src="${esc(x.foto)}" alt=""${k?'':' class="on"'}>`).join('');
+ const shots=[...reel.querySelectorAll('img')];let cur=0;const showCredit=()=>{cr.textContent=(imgs[cur]&&imgs[cur].credito)||''};showCredit();
+ if(!reduce&&shots.length>1)setInterval(()=>{shots[cur].classList.remove('on');cur=(cur+1)%shots.length;const n=shots[cur];void n.offsetWidth;n.classList.add('on');showCredit()},5200)};
+if(vsrc&&!reduce){const v=document.createElement('video');v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';if(BN.poster)v.poster=BN.poster;v.src=vsrc;
+ v.addEventListener('error',slideshow,{once:true});reel.appendChild(v);v.play().catch(()=>{});cr.textContent=BN.credito||''}
+else if(vsrc&&reduce&&BN.poster){reel.innerHTML=`<img class="on" src="${esc(BN.poster)}" alt="">`}
+else slideshow();
+
+/* redes */
+const REDES=(window.RAW_REDES||[]).filter(r=>r&&r.video);
+const secR=document.getElementById('redes');
+if(!REDES.length){secR.remove();document.getElementById('navRedes').remove()}
+else{
+ const tipos=['Todos',...new Set(REDES.map(r=>r.tipo).filter(Boolean))];
+ const chips=document.getElementById('chips');
+ chips.innerHTML=tipos.length>2?tipos.map((t,k)=>`<button type="button" aria-pressed="${k===0}" data-t="${esc(t)}">${esc(t)}</button>`).join(''):'';
+ const rl=document.getElementById('reels');
+ rl.innerHTML=REDES.map((r,k)=>`<button type="button" class="reel-c rv" data-k="${k}" data-t="${esc(r.tipo||'')}" aria-label="Ver ${esc(r.titulo||'video')}"><div class="v"><video muted loop playsinline preload="metadata" ${r.poster?`poster="${esc(r.poster)}"`:''} src="${esc(r.video)}#t=0.1"></video><span class="dur"></span>${r.tipo?`<span class="tp">${esc(r.tipo)}</span>`:''}</div><b>${esc(r.titulo||'')}</b><span class="c">${esc(r.cliente||'')}</span></button>`).join('');
+ const vids=[...rl.querySelectorAll('video')];
+ vids.forEach(v=>v.addEventListener('loadedmetadata',()=>{const d=Math.round(v.duration||0);if(d)v.parentNode.querySelector('.dur').textContent=Math.floor(d/60)+':'+String(d%60).padStart(2,'0')}));
+ if(!reduce){const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.6});vids.forEach(v=>vo.observe(v))}
+ chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const t=b.dataset.t;rl.querySelectorAll('.reel-c').forEach(c=>c.classList.toggle('hide',t!=='Todos'&&c.dataset.t!==t));rl.scrollTo({left:0})});
+ rl.addEventListener('click',e=>{const c=e.target.closest('.reel-c');if(!c)return;const r=REDES[+c.dataset.k];openFile(r.video,r.titulo,[r.cliente,r.tipo].filter(Boolean).join(' · '),r.poster)});
+ const rgo=d=>{const c=rl.querySelector('.reel-c:not(.hide)');rl.scrollBy({left:d*((c?c.getBoundingClientRect().width:220)+14)*2,behavior:reduce?'auto':'smooth'})};
+ document.getElementById('rPrev').addEventListener('click',()=>rgo(-1));document.getElementById('rNext').addEventListener('click',()=>rgo(1));
+}
+
+/* timecode */
+const tc=document.getElementById('tc'),t0=performance.now(),p=n=>String(n).padStart(2,'0');
+const tick=()=>{const ms=performance.now()-t0,f=Math.floor(ms/1000*24),s=Math.floor(f/24);tc.textContent=`${p(Math.floor(s/3600))}:${p(Math.floor(s/60)%60)}:${p(s%60)}:${p(f%24)}`;if(!reduce)requestAnimationFrame(tick)};
+tick();
+
+/* nav */
+const nav=document.getElementById('nav'),bg=document.getElementById('burger');
+const onScroll=()=>nav.classList.toggle('solid',scrollY>40);onScroll();addEventListener('scroll',onScroll,{passive:true});
+bg.addEventListener('click',()=>{const o=document.body.classList.toggle('menu-open');bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')});
+document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('menu-open');bg.setAttribute('aria-expanded','false')}));
+
+/* strip */
+const st=document.getElementById('strip');
+const go=d=>{const fig=st.querySelector('figure');const w=fig?fig.getBoundingClientRect().width+16:600;st.scrollBy({left:d*w,behavior:reduce?'auto':'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>go(-1));
+document.getElementById('next').addEventListener('click',()=>go(1));
+st.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+
+/* contacto: arma el mensaje de WhatsApp */
+const f=document.getElementById('f'),send=document.getElementById('send');
+const build=()=>{const v=id=>document.getElementById(id).value.trim();
+ const lines=['Hola RAW, quiero contarles un proyecto.'];
+ if(v('n'))lines.push('Soy '+v('n')+'.');
+ lines.push('Proyecto: '+v('t')+'.');
+ if(v('a'))lines.push('Artista o marca: '+v('a')+'.');
+ if(v('d'))lines.push('Fecha estimada: '+v('d')+'.');
+ if(v('m'))lines.push('Idea: '+v('m'));
+ send.href='https://wa.me/5491127790355?text='+encodeURIComponent(lines.join('\n'))};
+f.addEventListener('input',build);f.addEventListener('change',build);f.addEventListener('submit',e=>e.preventDefault());build();
+}
+})();
+</script>
+</body>
+</html>
