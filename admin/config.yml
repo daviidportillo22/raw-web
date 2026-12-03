@@ -124,4 +124,6 @@ collections:
               - { name: foto, label: Foto, widget: image }
               - { name: credito, label: Texto debajo, widget: string, required: false, hint: "Ej.: Conquistarte — Rakson, Lourdes" }
           - { name: estudio, label: "Foto de la sección \"El estudio\"", widget: image, required: false, hint: "Foto vertical u horizontal, mínimo 1200 px." }
+          - { name: estudioTamanoMovil, label: "Foto del estudio en celular: tamaño", widget: select, options: ["Chica", "Mediana", "Grande"], default: "Grande", required: false, hint: "Chica = 60 % del ancho, Mediana = 80 %, Grande = ancho completo. Solo cambia en celulares y tablets." }
+          - { name: estudioRecorteMovil, label: "Foto del estudio en celular: recorte", widget: select, options: ["Horizontal 16:9", "Cuadrado 1:1", "Vertical 4:5", "Sin recorte"], default: "Horizontal 16:9", required: false }
           - { name: estudioAlt, label: Descripción de la foto del estudio, widget: string, required: false, hint: "Para accesibilidad y Google. Ej.: David Portillo filmando en set." }
