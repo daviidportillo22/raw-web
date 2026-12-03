@@ -123,6 +123,9 @@ p{margin:0}
 @media(max-width:900px){.pl{grid-template-columns:minmax(0,1fr)}}
 
 .reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel{container-type:size;overflow:hidden}
+.reel iframe{position:absolute;top:50%;left:50%;width:max(100cqw,177.78cqh);height:max(56.25cqw,100cqh);transform:translate(-50%,-50%) scale(1.15);border:0;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+.reel iframe.on{opacity:1}
 /* redes */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 .chips button{min-height:40px;padding:0 16px;border:1px solid #444;background:none;color:#ddd;font:600 14px/1 var(--text);cursor:pointer;border-radius:999px}
@@ -434,7 +437,9 @@ const imgs=(BN.imagenes&&BN.imagenes.length?BN.imagenes:[{foto:'img/f-smoke.webp
 const slideshow=()=>{reel.innerHTML=imgs.map((x,k)=>`<img src="${esc(x.foto)}" alt=""${k?'':' class="on"'}>`).join('');
  const shots=[...reel.querySelectorAll('img')];let cur=0;const showCredit=()=>{cr.textContent=(imgs[cur]&&imgs[cur].credito)||''};showCredit();
  if(!reduce&&shots.length>1)setInterval(()=>{shots[cur].classList.remove('on');cur=(cur+1)%shots.length;const n=shots[cur];void n.offsetWidth;n.classList.add('on');showCredit()},5200)};
-if(vsrc&&!reduce){const v=document.createElement('video');v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';if(BN.poster)v.poster=BN.poster;v.src=vsrc;
+const ytBg=ytId(BN.youtube||'');
+if(ytBg&&!reduce){slideshow();const f=document.createElement('iframe');f.allow='autoplay; encrypted-media';f.title='';f.tabIndex=-1;f.src=`https://www.youtube-nocookie.com/embed/${ytBg}?autoplay=1&mute=1&loop=1&playlist=${ytBg}&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3`;f.addEventListener('load',()=>setTimeout(()=>{f.classList.add('on');cr.textContent=BN.credito||''},1800),{once:true});reel.appendChild(f)}
+else if(vsrc&&!reduce){const v=document.createElement('video');v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';if(BN.poster)v.poster=BN.poster;v.src=vsrc;
  v.addEventListener('error',slideshow,{once:true});reel.appendChild(v);v.play().catch(()=>{});cr.textContent=BN.credito||''}
 else if(vsrc&&reduce&&BN.poster){reel.innerHTML=`<img class="on" src="${esc(BN.poster)}" alt="">`}
 else slideshow();
