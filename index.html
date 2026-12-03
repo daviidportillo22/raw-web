@@ -451,7 +451,7 @@ else slideshow();
 
 /* redes */
 const driveId=v=>{v=String(v||'').trim();const m=v.match(/(?:\/d\/|[?&]id=)([\w-]{20,})/);return m?m[1]:''};
-const REDES=(window.RAW_REDES||[]).map(r=>r&&({...r,dId:driveId(r.drive)})).filter(r=>r&&(r.dId||r.video));
+const REDES=(window.RAW_REDES||[]).map(r=>r&&({...r,dId:driveId(r.drive)||(/drive\.google\./.test(r.video||'')?driveId(r.video):'')})).filter(r=>r&&(r.dId||r.video));
 const secR=document.getElementById('redes');
 if(!REDES.length){secR.remove();document.getElementById('navRedes').remove()}
 else{
