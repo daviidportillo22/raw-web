@@ -7,7 +7,7 @@
       "titulo": "Multivitamínico",
       "cliente": "IDN Nutrition",
       "tipo": "Marcas",
-      "poster": ""
+      "poster": "media/miniaturas/amanda-1.jpg"
     },
     {
       "drive": "https://drive.google.com/file/d/1wpaz7OB64_AqsPM6_23PyqxGsyurLoBe/view",
@@ -16,7 +16,7 @@
       "titulo": "Crossfit",
       "cliente": "IDN Nutrition",
       "tipo": "Marcas",
-      "poster": ""
+      "poster": "media/miniaturas/crossfit-1.jpg"
     },
     {
       "drive": "https://drive.google.com/file/d/1AO8jeR98L9vSckZ-EYbPY1O2AmZoaIrU/view",
@@ -25,7 +25,7 @@
       "titulo": "Gabi",
       "cliente": "IDN Nutrition",
       "tipo": "Marcas",
-      "poster": ""
+      "poster": "media/miniaturas/gabi-1.jpg"
     },
     {
       "drive": "https://drive.google.com/file/d/1zbDRR-7OW3q6oQHwEaFSTgmoYJlpk9Tv/view",
@@ -34,7 +34,7 @@
       "titulo": "Proteína",
       "cliente": "",
       "tipo": "Marcas",
-      "poster": ""
+      "poster": "media/miniaturas/proteina-1.jpg"
     },
     {
       "drive": "https://drive.google.com/file/d/1AffGH9TArI9ouMbOTR7sxdrkChT65XpG/view",
@@ -43,7 +43,7 @@
       "titulo": "Boxeo — entrenamiento",
       "cliente": "",
       "tipo": "Marcas",
-      "poster": ""
+      "poster": "media/miniaturas/boxeo-1.jpg"
     },
     {
       "drive": "https://drive.google.com/file/d/1VYl1yTGb-9pdKhWBYcCgoMdgUqBmHTmf/view",
@@ -52,7 +52,7 @@
       "titulo": "Hugo — motivacional",
       "cliente": "",
       "tipo": "Marcas",
-      "poster": ""
+      "poster": "media/miniaturas/hugo-1.jpg"
     },
     {
       "drive": "https://drive.google.com/file/d/1OlVj-foKGMcqOxkgjolN2Ro3Yrum0i6Q/view",
@@ -61,7 +61,7 @@
       "titulo": "Lucas — nueva indumentaria",
       "cliente": "",
       "tipo": "Marcas",
-      "poster": ""
+      "poster": "media/miniaturas/lucas-1.jpg"
     },
     {
       "drive": "https://drive.google.com/file/d/1VGjYx1YKBFM5v2HARNRjeZ6JV1qnyPD5/view",
@@ -70,7 +70,7 @@
       "titulo": "Nahu",
       "cliente": "",
       "tipo": "Marcas",
-      "poster": ""
+      "poster": "media/miniaturas/nahu-1.jpg"
     }
   ]
 }

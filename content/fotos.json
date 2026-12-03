@@ -22,13 +22,15 @@
     },
     {
       "foto": "img/f-couple.webp",
-      "credito": "Reel del estudio"
+      "credito": "NSN — GABØ (2025)"
     },
     {
       "foto": "img/f-hands.webp",
-      "credito": "Reel del estudio"
+      "credito": "Cortometraje — Más allá del sol"
     }
   ],
   "estudio": "media/whatsapp-image-2026-12-02-at-23.38.38.jpeg",
-  "estudioAlt": "Fotograma de Adrenalina Inusual, Adrian Zurita"
+  "estudioAlt": "Fotograma de Adrenalina Inusual, Adrian Zurita",
+  "estudioTamanoMovil": "Grande",
+  "estudioRecorteMovil": "Horizontal 16:9"
 }
