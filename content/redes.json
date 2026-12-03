@@ -7,7 +7,7 @@
       "titulo": "Multivitamínico",
       "cliente": "IDN Nutrition",
       "tipo": "Marcas",
-      "poster": "media/miniaturas/amanda-1.jpg"
+      "poster": "media/amanda-1.jpg"
     },
     {
       "drive": "https://drive.google.com/file/d/1wpaz7OB64_AqsPM6_23PyqxGsyurLoBe/view",
@@ -16,25 +16,25 @@
       "titulo": "Crossfit",
       "cliente": "IDN Nutrition",
       "tipo": "Marcas",
-      "poster": "media/miniaturas/crossfit-1.jpg"
+      "poster": "media/crossfit-2.jpg"
     },
     {
       "drive": "https://drive.google.com/file/d/1AO8jeR98L9vSckZ-EYbPY1O2AmZoaIrU/view",
       "video": "",
       "formato": "Vertical",
-      "titulo": "Gabi",
+      "titulo": "Slash Preworkout",
       "cliente": "IDN Nutrition",
       "tipo": "Marcas",
-      "poster": "media/miniaturas/gabi-1.jpg"
+      "poster": "media/gabi-1.jpg"
     },
     {
       "drive": "https://drive.google.com/file/d/1zbDRR-7OW3q6oQHwEaFSTgmoYJlpk9Tv/view",
       "video": "",
       "formato": "Vertical",
-      "titulo": "Proteína",
+      "titulo": "Whey Protein",
       "cliente": "",
       "tipo": "Marcas",
-      "poster": "media/miniaturas/proteina-1.jpg"
+      "poster": "media/proteina-2.jpg"
     },
     {
       "drive": "https://drive.google.com/file/d/1AffGH9TArI9ouMbOTR7sxdrkChT65XpG/view",
@@ -43,34 +43,34 @@
       "titulo": "Boxeo — entrenamiento",
       "cliente": "",
       "tipo": "Marcas",
-      "poster": "media/miniaturas/boxeo-1.jpg"
+      "poster": "media/boxeo-2.jpg"
     },
     {
       "drive": "https://drive.google.com/file/d/1VYl1yTGb-9pdKhWBYcCgoMdgUqBmHTmf/view",
       "video": "",
       "formato": "Vertical",
-      "titulo": "Hugo — motivacional",
+      "titulo": "Motivacional",
       "cliente": "",
       "tipo": "Marcas",
-      "poster": "media/miniaturas/hugo-1.jpg"
+      "poster": "media/hugo-1.jpg"
     },
     {
       "drive": "https://drive.google.com/file/d/1OlVj-foKGMcqOxkgjolN2Ro3Yrum0i6Q/view",
       "video": "",
       "formato": "Vertical",
-      "titulo": "Lucas — nueva indumentaria",
+      "titulo": "Indumentaria Fitness",
       "cliente": "",
       "tipo": "Marcas",
-      "poster": "media/miniaturas/lucas-1.jpg"
+      "poster": "media/lucas-1.jpg"
     },
     {
       "drive": "https://drive.google.com/file/d/1VGjYx1YKBFM5v2HARNRjeZ6JV1qnyPD5/view",
       "video": "",
       "formato": "Vertical",
-      "titulo": "Nahu",
+      "titulo": "IDN Nutrition",
       "cliente": "",
       "tipo": "Marcas",
-      "poster": "media/miniaturas/nahu-1.jpg"
+      "poster": "media/nahu-2.jpg"
     }
   ]
 }
