@@ -29,8 +29,14 @@ collections:
         fields:
           - { name: titulo, label: Titular, widget: string }
           - { name: bajada, label: Bajada, widget: text }
+          - name: youtube
+            label: Video de fondo desde YouTube (link)
+            widget: string
+            required: false
+            hint: "Pegá acá el link de YouTube (ej. https://www.youtube.com/watch?v=...). Se reproduce sin sonido y en loop. Si lo completás, tiene prioridad sobre el video subido."
+          - { name: credito, label: Crédito del video, widget: string, required: false, hint: "Ej.: Conquistarte — Rakson (2026)" }
           - name: video
-            label: Video de fondo (horizontal)
+            label: Video de fondo subido (archivo mp4)
             widget: file
             required: false
             media_folder: /media/videos
