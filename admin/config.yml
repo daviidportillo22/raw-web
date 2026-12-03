@@ -93,8 +93,14 @@ collections:
             summary: "{{fields.titulo}} — {{fields.cliente}}"
             hint: "Clips de trabajos para marcas, influencers y eventos. Arrastrá para ordenar. La sección aparece en la web cuando hay al menos uno."
             fields:
+              - name: drive
+                label: Link de Google Drive
+                widget: string
+                required: false
+                hint: "Pegá el link del video en Drive (Compartir → Cualquier persona con el enlace → Lector). Si usás este link, dejá vacío el campo Clip."
               - name: video
-                label: Clip
+                label: Clip (archivo mp4, si no usás Drive)
+                required: false
                 widget: file
                 media_folder: /media/videos
                 public_folder: media/videos
