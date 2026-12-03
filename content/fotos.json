@@ -1,0 +1,34 @@
+{
+  "fotogramas": [
+    {
+      "foto": "img/f-conq99.webp",
+      "credito": "Conquistarte — Rakson, Lourdes"
+    },
+    {
+      "foto": "img/f-bubbles.webp",
+      "credito": "Inspired Spider — Rahoz"
+    },
+    {
+      "foto": "img/f-motos.webp",
+      "credito": "Conquistarte — Rakson, Lourdes"
+    },
+    {
+      "foto": "img/f-band.webp",
+      "credito": "Inspired Spider — Rahoz"
+    },
+    {
+      "foto": "img/f-conqtwins.webp",
+      "credito": "Conquistarte — Rakson, Lourdes"
+    },
+    {
+      "foto": "img/f-couple.webp",
+      "credito": "Reel del estudio"
+    },
+    {
+      "foto": "img/f-hands.webp",
+      "credito": "Reel del estudio"
+    }
+  ],
+  "estudio": "img/vc-adrenalina.webp",
+  "estudioAlt": "Fotograma de Adrenalina Inusual, Adrian Zurita"
+}
