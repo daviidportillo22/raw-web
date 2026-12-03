@@ -4,6 +4,8 @@ backend:
   name: github
   repo: daviidportillo22/raw-web
   branch: main
+  # El inicio de sesión del panel sigue pasando por Netlify (no gasta créditos)
+  site_domain: raw-web.netlify.app
   commit_messages:
     update: "Actualizo {{slug}} desde el panel"
     uploadMedia: "Subo {{path}}"
