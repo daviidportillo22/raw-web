@@ -204,6 +204,19 @@ footer{border-top:1px solid var(--line);padding:40px 0}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
 footer img{height:34px;width:auto}
 
+/* videoclips: carrusel en celular */
+.clip-car{display:none}
+@media(max-width:600px){
+ #clips .m-off{display:none!important}
+ .more{display:none}
+ .clip-car{display:block;margin:36px calc(-1*max(5vw,18px)) 0}
+ .car-h{padding:0 max(5vw,18px);margin:0 0 14px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+ .car-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 max(5vw,18px);scroll-padding-inline:max(5vw,18px)}
+ .car-row::-webkit-scrollbar{display:none}
+ .car-row .card{flex:0 0 72vw;scroll-snap-align:start}
+ .car-row .card h3{font-size:18px}
+}
+
 /* reveal */
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
@@ -216,6 +229,13 @@ footer img{height:34px;width:auto}
  .studio,.contact{grid-template-columns:minmax(0,1fr)}
  .studio .pic{position:static}
  .studio .pic img{aspect-ratio:16/10}
+ .studio .pic.sz-s{width:60%}
+ .studio .pic.sz-m{width:80%}
+ .studio .pic.sz-l{width:100%}
+ .studio .pic.rc-h img{aspect-ratio:16/9}
+ .studio .pic.rc-q img{aspect-ratio:1/1}
+ .studio .pic.rc-v img{aspect-ratio:4/5}
+ .studio .pic.rc-o img{aspect-ratio:auto;object-fit:contain;height:auto}
  .nav.solid{backdrop-filter:none;background:rgba(0,0,0,.94)}
  .nav ul{position:fixed;inset:0;height:100vh;height:100dvh;background:#000;flex-direction:column;justify-content:center;gap:26px;transform:translateY(-100%);visibility:hidden;transition:transform .45s cubic-bezier(.7,0,.2,1),visibility 0s .45s}
  .menu-open .nav ul{visibility:visible;transition:transform .45s cubic-bezier(.7,0,.2,1)}
@@ -267,7 +287,7 @@ footer img{height:34px;width:auto}
  <div class="hud" aria-hidden="true"><span class="rec"><i></i>REC <span class="lab">&nbsp; Estudio audiovisual — Buenos Aires</span></span><span class="tc" id="tc">00:00:00:00</span></div>
  <div class="wrap hero-in">
   <img class="mark rv" src="img/wordmark.png" alt="RAW">
-  <h1 class="rv" id="heroT">Imágenes con intención.</h1>
+  <h1 class="rv" id="heroT">Crudo, con intención.</h1>
   <p class="lead rv" id="heroS">Dirigimos, filmamos y editamos videoclips y contenido para artistas y marcas que necesitan una imagen propia.</p>
   <div class="cta rv">
    <a class="btn lime" href="https://wa.me/5491127790355?text=Hola%20RAW%2C%20quiero%20contarles%20un%20proyecto." target="_blank" rel="noopener">Hablemos de tu proyecto <span class="ar">→</span></a>
@@ -283,6 +303,7 @@ footer img{height:34px;width:auto}
  <div class="wrap">
   <div class="head"><h2 class="rv">Videoclips</h2><p class="rv">Dirección, fotografía, montaje y color. Tocá un trabajo para verlo acá mismo.</p></div>
   <div class="grid" id="clips"></div>
+  <div class="clip-car" id="clipsCar" aria-label="Más videoclips"></div>
   <div class="more"><button class="btn" type="button" id="moreBtn">Ver todos los trabajos</button></div>
  </div>
 </section>
@@ -366,7 +387,7 @@ footer img{height:34px;width:auto}
   </div>
   <form id="f" class="rv" novalidate>
    <div class="two"><label for="n">Nombre<input id="n" name="n" autocomplete="name" placeholder="Cómo te llamás"></label>
-   <label for="t">Proyecto<select id="t" name="t"><option>Videoclip One Shot</option><option>Videoclip con dirección</option><option>Contenido para marca</option><option>Postproducción / color</option><option>Otro</option></select></label></div>
+   <label for="t">Proyecto<select id="t" name="t"><option>Videoclip One Shot</option><option>Contenido para marca</option><option>Postproducción / color</option><option>Otro</option></select></label></div>
    <div class="two"><label for="d">Fecha estimada<input id="d" name="d" type="month"></label>
    <label for="a">Artista o marca<input id="a" name="a" placeholder="Nombre del proyecto"></label></div>
    <label for="m">Contanos la idea<textarea id="m" name="m" placeholder="Canción, estilo, referencias, lo que tengas"></textarea></label>
@@ -404,6 +425,9 @@ const thumb=c=>c.foto?c.foto:(c.id?`https://i.ytimg.com/vi/${c.id}/hqdefault.jpg
 const shot=(c,cls='')=>{const t=thumb(c);return `<div class="shot${t?'':' noimg'}" data-t="${esc(c.titulo)}">${t?`<img src="${esc(t)}" alt="Fotograma de ${esc(c.titulo)}" loading="lazy" onerror="this.parentNode.classList.add('noimg')">`:''}${c.anio?`<span class="yr">${esc(c.anio)}</span>`:''}${c.id?'<span class="play" aria-hidden="true"></span>':''}</div>`};
 const SHOW=7;
 document.getElementById('clips').innerHTML=CLIPS.map((c,k)=>`<${c.id?'button type="button"':'article'} class="card rv${c.destacado&&k===0?' feat':''}${k>=SHOW?' hide extra':''}" data-k="${k}">${shot(c)}<h3>${esc(c.titulo)}</h3><span class="who">${esc(c.artista||'')}</span><span class="role">${esc(c.rol||'')}</span></${c.id?'button':'article'}>`).join('');
+const MOB=4,car=document.getElementById('clipsCar');
+if(CLIPS.length>MOB){car.innerHTML='<p class="car-h">Más trabajos <span aria-hidden="true">→</span></p><div class="car-row">'+CLIPS.slice(MOB).map((c,j)=>{const k=j+MOB;return `<${c.id?'button type="button"':'article'} class="card" data-k="${k}">${shot(c)}<h3>${esc(c.titulo)}</h3><span class="who">${esc(c.artista||'')}</span></${c.id?'button':'article'}>`}).join('')+'</div>';car.addEventListener('click',e=>{const b=e.target.closest('button.card');if(b)openLb(CLIPS[+b.dataset.k])})}
+document.querySelectorAll('#clips > *').forEach((el,k)=>{if(k>=MOB)el.classList.add('m-off')});
 const mb=document.getElementById('moreBtn');
 if(CLIPS.length<=SHOW)mb.parentNode.remove();else mb.addEventListener('click',()=>{const open=mb.dataset.open!=='1';document.querySelectorAll('#clips .extra').forEach(e=>{e.classList.toggle('hide',!open);e.classList.add('in')});mb.dataset.open=open?'1':'0';mb.textContent=open?'Ver menos':'Ver todos los trabajos'});
 
@@ -423,6 +447,7 @@ const PL=(m=>m?m[1]:String(window.RAW_PLAYLIST||'').trim())(String(window.RAW_PL
 if(PL){const u='https://www.youtube.com/playlist?list='+encodeURIComponent(PL);document.getElementById('plLink').href=u;document.getElementById('plFallback').href=u;
  const ifr=document.createElement('iframe');ifr.loading='lazy';ifr.title='Lista de videoclips de RAW';ifr.allow='encrypted-media; picture-in-picture; fullscreen';ifr.allowFullscreen=true;ifr.src='https://www.youtube-nocookie.com/embed/videoseries?list='+encodeURIComponent(PL)+'&rel=0';document.getElementById('plVid').appendChild(ifr)}
 document.getElementById('strip').innerHTML=STRIP.map(x=>`<figure><img src="${esc(x.foto)}" alt="Fotograma${x.credito?': '+esc(x.credito):''}" loading="lazy">${x.credito?`<figcaption>${esc(x.credito)}</figcaption>`:''}</figure>`).join('');
+{const st=document.querySelector('#estudio .pic');const tm={Chica:'s',Mediana:'m',Grande:'l'}[FT.estudioTamanoMovil]||'l';const rc={'Horizontal 16:9':'h','Cuadrado 1:1':'q','Vertical 4:5':'v','Sin recorte':'o'}[FT.estudioRecorteMovil]||'h';st.classList.add('sz-'+tm,'rc-'+rc)}
 if(FT.estudio){const ei=document.querySelector('#estudio .pic img');if(ei){ei.src=FT.estudio;ei.alt=FT.estudioAlt||'Foto del estudio RAW'}}
 
 /* reveal */
