@@ -387,11 +387,12 @@ footer img{height:34px;width:auto}
 <script>
 (async()=>{
 const get=p=>fetch(p,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
-const [bn,vc,rd]=await Promise.all(['content/banner.json','content/videoclips.json','content/redes.json'].map(get));
-window.RAW_BANNER=bn||{};window.RAW_PLAYLIST=(vc&&vc.playlist)||'';window.RAW_VIDEOCLIPS=(vc&&vc.items)||[];window.RAW_REDES=(rd&&rd.items)||[];
+const [bn,vc,rd,ft]=await Promise.all(['content/banner.json','content/videoclips.json','content/redes.json','content/fotos.json'].map(get));
+window.RAW_BANNER=bn||{};window.RAW_PLAYLIST=(vc&&vc.playlist)||'';window.RAW_VIDEOCLIPS=(vc&&vc.items)||[];window.RAW_REDES=(rd&&rd.items)||[];window.RAW_FOTOS=ft||{};
 {
 const CLIPS_OLD=[];
-const STRIP=[["f-conq99","Conquistarte — Rakson, Lourdes"],["f-bubbles","Inspired Spider — Rahoz"],["f-motos","Conquistarte — Rakson, Lourdes"],["f-band","Inspired Spider — Rahoz"],["f-conqtwins","Conquistarte — Rakson, Lourdes"],["f-couple","Reel del estudio"],["f-hands","Reel del estudio"]];
+const STRIP_DEF=[["f-conq99","Conquistarte — Rakson, Lourdes"],["f-bubbles","Inspired Spider — Rahoz"],["f-motos","Conquistarte — Rakson, Lourdes"],["f-band","Inspired Spider — Rahoz"],["f-conqtwins","Conquistarte — Rakson, Lourdes"],["f-couple","Reel del estudio"],["f-hands","Reel del estudio"]].map(([i,c])=>({foto:`img/${i}.webp`,credito:c}));
+const FT=window.RAW_FOTOS||{};const STRIP=((FT.fotogramas||[]).filter(x=>x&&x.foto).length?FT.fotogramas.filter(x=>x&&x.foto):STRIP_DEF);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 const ytId=v=>{v=String(v||'').trim();if(!v)return '';const m=v.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(v)?v:'')};
@@ -418,7 +419,8 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'
 const PL=(m=>m?m[1]:String(window.RAW_PLAYLIST||'').trim())(String(window.RAW_PLAYLIST||'').match(/list=([\w-]+)/));
 if(PL){const u='https://www.youtube.com/playlist?list='+encodeURIComponent(PL);document.getElementById('plLink').href=u;document.getElementById('plFallback').href=u;
  const ifr=document.createElement('iframe');ifr.loading='lazy';ifr.title='Lista de videoclips de RAW';ifr.allow='encrypted-media; picture-in-picture; fullscreen';ifr.allowFullscreen=true;ifr.src='https://www.youtube-nocookie.com/embed/videoseries?list='+encodeURIComponent(PL)+'&rel=0';document.getElementById('plVid').appendChild(ifr)}
-document.getElementById('strip').innerHTML=STRIP.map(([i,c])=>`<figure><img src="img/${i}.webp" alt="Fotograma: ${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('');
+document.getElementById('strip').innerHTML=STRIP.map(x=>`<figure><img src="${esc(x.foto)}" alt="Fotograma${x.credito?': '+esc(x.credito):''}" loading="lazy">${x.credito?`<figcaption>${esc(x.credito)}</figcaption>`:''}</figure>`).join('');
+if(FT.estudio){const ei=document.querySelector('#estudio .pic img');if(ei){ei.src=FT.estudio;ei.alt=FT.estudioAlt||'Foto del estudio RAW'}}
 
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
