@@ -505,6 +505,7 @@ const onScroll=()=>nav.classList.toggle('solid',scrollY>40);onScroll();addEventL
 bg.addEventListener('click',()=>{const o=document.body.classList.toggle('menu-open');bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')});
 document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('menu-open');bg.setAttribute('aria-expanded','false')}));
 
+document.querySelectorAll('.rv:not(.in)').forEach((el,k)=>{el.style.transitionDelay=(k%4)*70+'ms';io.observe(el)});
 /* strip */
 const st=document.getElementById('strip');
 const go=d=>{const fig=st.querySelector('figure');const w=fig?fig.getBoundingClientRect().width+16:600;st.scrollBy({left:d*w,behavior:reduce?'auto':'smooth'})};
