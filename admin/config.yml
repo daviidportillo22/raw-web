@@ -4,8 +4,9 @@ backend:
   name: github
   repo: daviidportillo22/raw-web
   branch: main
-  # El inicio de sesión del panel sigue pasando por Netlify (no gasta créditos)
-  site_domain: raw-web.netlify.app
+  # Inicio de sesión propio en Cloudflare (functions/api)
+  base_url: https://rawaudiovisual.pages.dev
+  auth_endpoint: api/auth
   commit_messages:
     update: "Actualizo {{slug}} desde el panel"
     uploadMedia: "Subo {{path}}"
