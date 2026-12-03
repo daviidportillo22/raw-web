@@ -74,39 +74,24 @@ collections:
               - { name: foto, label: Imagen propia (opcional), widget: image, required: false, hint: "Si queda vacía se usa la miniatura de YouTube." }
 
       - name: redes
-        label: Contenido para redes
+        label: Trabajos para marcas
         file: content/redes.json
         fields:
           - name: items
-            label: Videos para redes
-            label_singular: video
+            label: Clips para marcas
+            label_singular: clip
             widget: list
             summary: "{{fields.titulo}} — {{fields.cliente}}"
-            hint: "Videos verticales de menos de 1 minuto. La sección aparece en la web cuando hay al menos uno."
+            hint: "Clips de trabajos para marcas, influencers y eventos. Arrastrá para ordenar. La sección aparece en la web cuando hay al menos uno."
             fields:
               - name: video
-                label: Video vertical
+                label: Clip
                 widget: file
                 media_folder: /media/videos
                 public_folder: media/videos
-                hint: "mp4 vertical (9:16), menos de 1 minuto, exportado liviano."
+                hint: "mp4 (H.264), 1080p, idealmente menos de 1 minuto y menos de 30 MB."
+              - { name: formato, label: Formato, widget: select, options: ["Vertical", "Horizontal"], default: "Vertical" }
               - { name: titulo, label: Título, widget: string }
-              - { name: cliente, label: Influencer, marca o evento, widget: string, required: false }
-              - { name: tipo, label: Tipo, widget: select, options: ["Influencers", "Marcas", "Eventos"], default: "Marcas" }
-              - { name: poster, label: Portada (opcional), widget: image, required: false }
-
-      - name: cortos
-        label: Cortometrajes
-        file: content/cortos.json
-        fields:
-          - name: items
-            label: Cortometrajes
-            label_singular: cortometraje
-            widget: list
-            summary: "{{fields.titulo}} ({{fields.anio}})"
-            fields:
-              - { name: yt, label: Link de YouTube (opcional), widget: string, required: false }
-              - { name: titulo, label: Título, widget: string }
-              - { name: anio, label: Año, widget: string, required: false }
-              - { name: sinopsis, label: Sinopsis, widget: text, required: false }
-              - { name: foto, label: Imagen (opcional), widget: image, required: false }
+              - { name: cliente, label: Marca, influencer o evento, widget: string, required: false }
+              - { name: tipo, label: Tipo, widget: select, options: ["Marcas", "Influencers", "Eventos"], default: "Marcas" }
+              - { name: poster, label: Portada (opcional), widget: image, required: false, hint: "Si queda vacía se usa el primer cuadro del clip." }
