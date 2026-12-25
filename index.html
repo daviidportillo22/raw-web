@@ -50,16 +50,16 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .link:hover{text-decoration-thickness:3px}
 
 /* mordida: transición al entrar y al cambiar de sección */
-.bite{position:fixed;inset:0;z-index:100;pointer-events:none;overflow:hidden;--w:min(62vw,70svh);--h:calc(var(--w)*.941)}
-.bite i{position:absolute;left:0;right:0;height:50.2%;background:#000;visibility:hidden;will-change:transform}
-.bite .t{background:none}
-.bite .t::before{content:"";position:absolute;left:50%;width:var(--w);height:calc(var(--h)/2);margin-left:calc(var(--w)/-2);background:url(img/fangs.png) no-repeat 0 0/var(--w) var(--h)}
-.bite .up{top:0;transform:translateY(-112%);animation:arriba .56s both}
-.bite .t.up::before{bottom:calc(var(--h)*-.06)}
-.bite .dn{bottom:0;transform:translateY(112%);animation:abajo .56s both}
-.bite .t.dn::before{top:calc(var(--h)*-.04);height:calc(var(--h)*.48);background-position:0 100%}
-@keyframes arriba{0%,45%{visibility:visible;transform:none;animation-timing-function:cubic-bezier(.7,0,.2,1)}100%{visibility:hidden;transform:translateY(-112%)}}
-@keyframes abajo{0%,45%{visibility:visible;transform:none;animation-timing-function:cubic-bezier(.7,0,.2,1)}100%{visibility:hidden;transform:translateY(112%)}}
+.bite{position:fixed;inset:0;z-index:100;pointer-events:none;overflow:hidden;--w:min(94vw,104svh);--h:calc(var(--w)*.941)}
+.bite i{position:absolute;left:0;right:0;height:50%;visibility:hidden;will-change:transform}
+.bite.neg i::before{filter:brightness(0)}
+.bite i::before{content:"";position:absolute;left:50%;width:var(--w);height:calc(var(--h)/2);margin-left:calc(var(--w)/-2);background:url(img/fangs.png) no-repeat 0 0/var(--w) var(--h)}
+.bite .up{top:0;transform:translateY(-116%);animation:arriba .56s both}
+.bite .up::before{bottom:calc(var(--h)*-.06)}
+.bite .dn{bottom:0;transform:translateY(116%);animation:abajo .56s both}
+.bite .dn::before{top:calc(var(--h)*-.04);height:calc(var(--h)*.48);background-position:0 100%}
+@keyframes arriba{0%,45%{visibility:visible;transform:none;animation-timing-function:cubic-bezier(.7,0,.2,1)}100%{visibility:hidden;transform:translateY(-116%)}}
+@keyframes abajo{0%,45%{visibility:visible;transform:none;animation-timing-function:cubic-bezier(.7,0,.2,1)}100%{visibility:hidden;transform:translateY(116%)}}
 @media(prefers-reduced-motion:reduce){.bite{display:none}}
 
 /* barra */
@@ -283,7 +283,7 @@ footer img{width:110px}
 </style>
 </head>
 <body>
-<div class="bite" id="bite" aria-hidden="true"><i class="up"></i><i class="dn"></i><i class="up t"></i><i class="dn t"></i></div>
+<div class="bite" id="bite" aria-hidden="true"><i class="up"></i><i class="dn"></i></div>
 
 <header class="nav" id="nav">
  <a class="logo" href="#inicio" aria-label="RAW Audiovisual, inicio"><img src="img/wordmark.png" alt="" width="1166" height="420"></a>
@@ -422,15 +422,16 @@ bg.addEventListener('click',()=>menu(!document.body.classList.contains('menu-ope
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu(false)));
 matchMedia('(min-width:901px)').addEventListener('change',()=>menu(false));
 
-/* mordida: cierra 170 ms, cambia de sección tapado, abre 240 ms */
+/* mordida: cierra 170 ms, cambia de sección en el golpe, abre 240 ms. Sobre lima, los dientes van en negro */
 let biting=false;
+const tone=()=>{const c=$('contacto').getBoundingClientRect(),m=innerHeight/2;$('bite').classList.toggle('neg',c.top<m&&c.bottom>m)};
 const jump=h=>{if(location.hash!==h)location.hash=h;document.querySelector(h).scrollIntoView()};
 document.addEventListener('click',async e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.hash.length<2||e.ctrlKey||e.metaKey||e.shiftKey||!document.querySelector(a.hash))return;
  e.preventDefault();if(biting)return;if(reduce||!$('bite').animate){jump(a.hash);return}
  biting=true; const mv=(from,to,o)=>[...$('bite').children].map(el=>[el,el.classList.contains('up')?-1:1]).map(([el,s])=>el.animate([{visibility:'visible',transform:`translateY(${from*s}%)`},{visibility:'visible',transform:`translateY(${to*s}%)`}],{fill:'forwards',...o}));
- const c=mv(112,0,{duration:170,easing:'cubic-bezier(.6,0,.9,.6)'});let o=[];
- try{await Promise.all(c.map(x=>x.finished));jump(a.hash);await new Promise(r=>setTimeout(r,70));
-  o=mv(0,112,{duration:240,easing:'cubic-bezier(.7,0,.2,1)'});await Promise.all(o.map(x=>x.finished))}
+ tone();const c=mv(116,0,{duration:170,easing:'cubic-bezier(.6,0,.9,.6)'});let o=[];
+ try{await Promise.all(c.map(x=>x.finished));jump(a.hash);tone();await new Promise(r=>setTimeout(r,70));
+  o=mv(0,116,{duration:240,easing:'cubic-bezier(.7,0,.2,1)'});await Promise.all(o.map(x=>x.finished))}
  finally{[...c,...o].forEach(x=>x.cancel());biting=false}});
 
 /* contacto: arma el mensaje de WhatsApp */
