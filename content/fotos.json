@@ -1,35 +1,35 @@
 {
   "fotogramas": [
     {
-      "foto": "media/captura-de-pantalla-91-.png",
+      "foto": "media/web/frosty.webp",
       "credito": "Frosty — Yuno_Desayuno (2026)"
     },
     {
-      "foto": "media/0908-12-.jpg",
+      "foto": "media/web/venven.webp",
       "credito": "Ven Ven — Italika (2026)"
     },
     {
-      "foto": "media/17.jpg",
+      "foto": "media/web/appearances.webp",
       "credito": "Appearances — Space Soul ft Cami PCQ"
     },
     {
-      "foto": "media/intimidante-11-.jpg",
+      "foto": "media/web/intimidante.webp",
       "credito": "No quiere conmigo — Intimidante (2026)"
     },
     {
-      "foto": "media/whatsapp-image-2026-08-27-at-21.16.03.jpeg",
+      "foto": "media/web/evo-session.webp",
       "credito": "Session #1 — Rayzøn ft EVØ - DIME QUE TANTO"
     },
     {
       "foto": "img/f-couple.webp",
-      "credito": "NSN — GABØ (2025)"
+      "credito": "NSN — GABØ (2024)"
     },
     {
       "foto": "img/f-hands.webp",
       "credito": "Cortometraje — Más allá del sol"
     }
   ],
-  "estudio": "media/whatsapp-image-2026-12-02-at-23.38.38.jpeg",
+  "estudio": "media/web/david-portillo.webp",
   "estudioTamanoMovil": "Chica",
   "estudioRecorteMovil": "Cuadrado 1:1",
   "estudioAlt": "David Portillo - Productor Audiovisual"

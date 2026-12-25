@@ -4,12 +4,14 @@ Panel para editar la web: **tuweb.netlify.app/admin**
 
 ## Qué se edita desde el panel
 - **Banner principal:** titular, bajada, video de fondo, video para celular, póster e imágenes.
-- **Videoclips:** link de YouTube, título, artista, año, rol, destacado, imagen. Se ordenan arrastrando.
+- **Videoclips:** link de YouTube, título, artista, año, rol, imagen, color, créditos y fotogramas. Se ordenan arrastrando. Los **destacados** (hasta 7) se ven a pantalla completa; todos aparecen en la lista y tienen su propia página para compartir.
+- **Antes y después del color:** el mismo cuadro sin colorizar y colorizado. La sección aparece cuando cargás el primero.
 - **Contenido para redes:** videos verticales de menos de 1 minuto (influencers, marcas, eventos).
 - **Cortometrajes:** link, título, año, sinopsis, imagen.
 
 Cada vez que tocás **Publicar**, Netlify actualiza la web en uno o dos minutos.
-La sección «La lista completa» se actualiza sola desde tu lista de YouTube.
+Para sumar un trabajo nuevo, agregalo en **Videoclips**: la web no lo toma sola de la lista de YouTube.
+Las fotos no pueden pesar más de 3 MB (ideal: 1920 px de ancho, en JPG o WebP).
 
 ## Instalación (una sola vez)
 

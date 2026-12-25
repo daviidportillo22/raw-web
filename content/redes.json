@@ -7,7 +7,8 @@
       "titulo": "Multivitamínico",
       "cliente": "IDN Nutrition",
       "tipo": "Marcas",
-      "poster": "media/amanda-1.jpg"
+      "poster": "media/web/m-amanda-1.webp",
+      "poster2": "media/web/m-amanda-2.webp"
     },
     {
       "drive": "https://drive.google.com/file/d/1wpaz7OB64_AqsPM6_23PyqxGsyurLoBe/view",
@@ -16,7 +17,8 @@
       "titulo": "Crossfit",
       "cliente": "IDN Nutrition",
       "tipo": "Marcas",
-      "poster": "media/crossfit-2.jpg"
+      "poster": "media/web/m-crossfit-2.webp",
+      "poster2": "media/web/m-crossfit-1.webp"
     },
     {
       "drive": "https://drive.google.com/file/d/1AO8jeR98L9vSckZ-EYbPY1O2AmZoaIrU/view",
@@ -25,7 +27,8 @@
       "titulo": "Slash Preworkout",
       "cliente": "IDN Nutrition",
       "tipo": "Marcas",
-      "poster": "media/gabi-1.jpg"
+      "poster": "media/web/m-gabi-1.webp",
+      "poster2": "media/web/m-gabi-2.webp"
     },
     {
       "drive": "https://drive.google.com/file/d/1zbDRR-7OW3q6oQHwEaFSTgmoYJlpk9Tv/view",
@@ -34,7 +37,8 @@
       "titulo": "Whey Protein",
       "cliente": "",
       "tipo": "Marcas",
-      "poster": "media/proteina-2.jpg"
+      "poster": "media/web/m-proteina-2.webp",
+      "poster2": "media/web/m-proteina-1.webp"
     },
     {
       "drive": "https://drive.google.com/file/d/1AffGH9TArI9ouMbOTR7sxdrkChT65XpG/view",
@@ -43,7 +47,8 @@
       "titulo": "Boxeo — entrenamiento",
       "cliente": "",
       "tipo": "Marcas",
-      "poster": "media/boxeo-2.jpg"
+      "poster": "media/web/m-boxeo-2.webp",
+      "poster2": "media/web/m-boxeo-1.webp"
     },
     {
       "drive": "https://drive.google.com/file/d/1VYl1yTGb-9pdKhWBYcCgoMdgUqBmHTmf/view",
@@ -52,7 +57,8 @@
       "titulo": "Motivacional",
       "cliente": "",
       "tipo": "Marcas",
-      "poster": "media/hugo-1.jpg"
+      "poster": "media/web/m-hugo-1.webp",
+      "poster2": "media/web/m-hugo-2.webp"
     },
     {
       "drive": "https://drive.google.com/file/d/1OlVj-foKGMcqOxkgjolN2Ro3Yrum0i6Q/view",
@@ -61,7 +67,8 @@
       "titulo": "Indumentaria Fitness",
       "cliente": "",
       "tipo": "Marcas",
-      "poster": "media/lucas-1.jpg"
+      "poster": "media/web/m-lucas-1.webp",
+      "poster2": "media/web/m-lucas-2.webp"
     },
     {
       "drive": "https://drive.google.com/file/d/1VGjYx1YKBFM5v2HARNRjeZ6JV1qnyPD5/view",
@@ -70,7 +77,8 @@
       "titulo": "IDN Nutrition",
       "cliente": "",
       "tipo": "Marcas",
-      "poster": "media/nahu-2.jpg"
+      "poster": "media/web/m-nahu-2.webp",
+      "poster2": "media/web/m-nahu-1.webp"
     }
   ]
 }

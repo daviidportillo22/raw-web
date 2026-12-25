@@ -8,7 +8,25 @@
       "anio": "2026",
       "rol": "Dirección · Dirección de fotografía · Montaje · Color",
       "destacado": true,
-      "foto": "media/img_2972.jpg.jpeg"
+      "foto": "media/web/conquistarte.webp",
+      "color": "#23306b",
+      "creditos": "Artistas: Rakson, Lourdes\nFilmmakers: David Portillo, Moisés Fernandez\nBeatmaker: Magdiel Jiménez Osio (Haye Beat)\nProducción musical y mezcla: Michael Camaripano (Michael Accordi)\nSello: Accordi Music",
+      "clip": "",
+      "inicio": "",
+      "fotogramas": [
+        {
+          "foto": "img/f-conq99.webp"
+        },
+        {
+          "foto": "img/vc-conquistarte.webp"
+        },
+        {
+          "foto": "img/f-conqtwins.webp"
+        },
+        {
+          "foto": "img/f-motos.webp"
+        }
+      ]
     },
     {
       "yt": "KRUvpRY6Ed0",
@@ -16,8 +34,13 @@
       "artista": "Intimidante",
       "anio": "2026",
       "rol": "Codirección · Cámara · Montaje · Color",
-      "destacado": false,
-      "foto": ""
+      "destacado": true,
+      "foto": "",
+      "color": "#27506b",
+      "creditos": "Guion: Intimidante\nDirección: Intimidante y David Portillo\nCámara, edición y color: David Portillo\nBailarines: Germán Segura, Isaías Maldonado, Ramiro Romero, Nicolás Sosa, Daniel Olguin\nActor: Brian Ariel Fucci\nEstilismo: Gisela Aguerre\nPelo: Badi Jabbour",
+      "clip": "",
+      "inicio": "",
+      "fotogramas": []
     },
     {
       "yt": "NxFsWZuzdfo",
@@ -25,8 +48,13 @@
       "artista": "Lean Dematei",
       "anio": "2026",
       "rol": "Codirección · Dirección de fotografía · Montaje",
-      "destacado": false,
-      "foto": ""
+      "destacado": true,
+      "foto": "",
+      "color": "#5a1a2b",
+      "creditos": "Dirección: Lean Dematei y David Portillo\nDirección de fotografía: David Portillo\nProducción audiovisual: RAW Audiovisual\nEdición y montaje: David Portillo\nMúsica y letra: Lean Dematei\nProducción musical: Knno y Kroman\nGrabación, mezcla y mastering: Knno",
+      "clip": "",
+      "inicio": "",
+      "fotogramas": []
     },
     {
       "yt": "rFDMJHTw36U",
@@ -34,80 +62,135 @@
       "artista": "Intimidante",
       "anio": "2026",
       "rol": "Dirección · Cámara · Montaje",
-      "destacado": false,
-      "foto": "img/vc-noquiere.webp"
+      "destacado": true,
+      "foto": "media/web/intimidante.webp",
+      "color": "#c81e0a",
+      "creditos": "Guion: Intimidante\nDirección, cámara y edición: David Portillo\nEstilismo: Gisela Aguerre\nElenco: Brian Fucci, Vanina Pastor, Agus Romero, Patricia Sayago",
+      "clip": "",
+      "inicio": "",
+      "fotogramas": []
     },
     {
       "yt": "y0U4-4w_PKQ",
       "titulo": "QUEMA",
       "artista": "Italika",
-      "anio": "",
+      "anio": "2026",
       "rol": "Dirección",
       "destacado": false,
-      "foto": ""
+      "foto": "",
+      "color": "#8f1d1d",
+      "creditos": "Artista: Italika\nProducción musical: @nccnaudio",
+      "clip": "",
+      "inicio": "",
+      "fotogramas": []
     },
     {
       "yt": "wNIgfkUhlOU",
       "titulo": "All eyes on me (EP completo)",
       "artista": "Italika",
-      "anio": "",
+      "anio": "2026",
       "rol": "Dirección",
-      "destacado": false,
-      "foto": ""
+      "destacado": true,
+      "foto": "media/web/venven.webp",
+      "color": "#f0641e",
+      "creditos": "Artista: Italika\nProducción musical: @nccnaudio",
+      "clip": "",
+      "inicio": "",
+      "fotogramas": [
+        {
+          "foto": "media/web/italika-agua.webp"
+        },
+        {
+          "foto": "media/web/paciencia.webp"
+        },
+        {
+          "foto": "media/web/italika-flor.webp"
+        }
+      ]
     },
     {
       "yt": "tzSjmxkTwj0",
       "titulo": "Frosty",
       "artista": "yuno_desayuno",
-      "anio": "",
+      "anio": "2026",
       "rol": "Dirección",
-      "destacado": false,
-      "foto": ""
+      "destacado": true,
+      "foto": "media/web/frosty.webp",
+      "color": "#d5d7da",
+      "creditos": "Voz y letra: yuno_desayuno\nProducción musical: Zee\nMezcla y mastering: Estudio27",
+      "clip": "",
+      "inicio": "",
+      "fotogramas": []
     },
     {
       "yt": "V-EOQ0y45B4",
       "titulo": "No kiero más",
       "artista": "Italika",
-      "anio": "",
+      "anio": "2026",
       "rol": "Dirección",
       "destacado": false,
-      "foto": ""
+      "foto": "",
+      "color": "#2b2b33",
+      "creditos": "Artista: Italika\nProducción musical: @nccnaudio",
+      "clip": "",
+      "inicio": "",
+      "fotogramas": []
     },
     {
       "yt": "zwip7mpI5cs",
       "titulo": "Paciencia",
       "artista": "Italika",
-      "anio": "",
+      "anio": "2026",
       "rol": "Dirección",
       "destacado": false,
-      "foto": ""
+      "foto": "media/web/paciencia.webp",
+      "color": "#26303a",
+      "creditos": "Artista: Italika\nProducción musical: @nccnaudio",
+      "clip": "",
+      "inicio": "",
+      "fotogramas": []
     },
     {
       "yt": "ZYRR-nf0_Q8",
       "titulo": "NSN",
       "artista": "GABØ",
-      "anio": "",
+      "anio": "2024",
       "rol": "Dirección",
       "destacado": false,
-      "foto": ""
+      "foto": "img/f-couple.webp",
+      "color": "#8a7a63",
+      "creditos": "Producción musical: RAYZØN\nCámara, VFX y color: David Portillo\nMontaje, segunda cámara y foto fija: Facundo Henin",
+      "clip": "",
+      "inicio": "",
+      "fotogramas": []
     },
     {
       "yt": "uphqpIRjQ20",
       "titulo": "RAY-SESSIØN #1 — Dime que tanto",
       "artista": "EVØ",
-      "anio": "",
+      "anio": "2026",
       "rol": "Dirección",
-      "destacado": false,
-      "foto": ""
+      "destacado": true,
+      "foto": "media/web/evo-session.webp",
+      "color": "#0a5a78",
+      "creditos": "Artista: EVØ\nProducción musical: RAYZØN",
+      "clip": "",
+      "inicio": "",
+      "fotogramas": []
     },
     {
       "yt": "CPxms3DDMMY",
       "titulo": "Si te vas (Visualizer)",
       "artista": "Lourdes",
-      "anio": "",
+      "anio": "2023",
       "rol": "Dirección",
       "destacado": false,
-      "foto": ""
+      "foto": "",
+      "color": "#3b3b3b",
+      "creditos": "",
+      "clip": "",
+      "inicio": "",
+      "fotogramas": []
     },
     {
       "yt": "izVcR0YBAFs",
@@ -116,7 +199,12 @@
       "anio": "2022",
       "rol": "Dirección",
       "destacado": false,
-      "foto": "img/vc-fantasy.webp"
+      "foto": "img/vc-fantasy.webp",
+      "color": "#9a96cf",
+      "creditos": "Dirección: David Portillo\nProducción: Pablo Menta Vidal\nMontaje: Facundo Henin\nAsistente de dirección: Bruno Agnese\nDirección de fotografía: Santiago Cichello\nVestuario y estilismo: Florencia Salinas\nProductora: JupiterBoyzFilms",
+      "clip": "",
+      "inicio": "",
+      "fotogramas": []
     },
     {
       "yt": "ujTtmwTy9Rg",
@@ -125,7 +213,16 @@
       "anio": "2021",
       "rol": "Dirección",
       "destacado": false,
-      "foto": "img/vc-appearances.webp"
+      "foto": "media/web/appearances.webp",
+      "color": "#7a1352",
+      "creditos": "Dirección: David Portillo\nProducción: Facundo Henin\nMontaje: Pablo Menta Vidal\nDirección de arte: Bruno Agnese\nDirección de fotografía: Santiago Cichello\nProductora: JupiterBoyzFilms",
+      "clip": "",
+      "inicio": "",
+      "fotogramas": [
+        {
+          "foto": "img/vc-appearances.webp"
+        }
+      ]
     },
     {
       "yt": "",
@@ -134,7 +231,19 @@
       "anio": "2026",
       "rol": "Dirección de fotografía · Montaje · Color",
       "destacado": false,
-      "foto": "img/vc-inspired.webp"
+      "foto": "img/vc-inspired.webp",
+      "color": "#6b6320",
+      "creditos": "",
+      "clip": "",
+      "inicio": "",
+      "fotogramas": [
+        {
+          "foto": "img/f-bubbles.webp"
+        },
+        {
+          "foto": "img/f-band.webp"
+        }
+      ]
     },
     {
       "yt": "",
@@ -143,7 +252,12 @@
       "anio": "2025",
       "rol": "Dirección de fotografía · Color",
       "destacado": false,
-      "foto": "img/vc-desapareciste.webp"
+      "foto": "img/vc-desapareciste.webp",
+      "color": "#3f5c1a",
+      "creditos": "",
+      "clip": "",
+      "inicio": "",
+      "fotogramas": []
     },
     {
       "yt": "",
@@ -152,7 +266,12 @@
       "anio": "2025",
       "rol": "Dirección de fotografía · Color",
       "destacado": false,
-      "foto": "img/vc-adrenalina.webp"
+      "foto": "img/vc-adrenalina.webp",
+      "color": "#6d5a3a",
+      "creditos": "",
+      "clip": "",
+      "inicio": "",
+      "fotogramas": []
     }
   ]
 }

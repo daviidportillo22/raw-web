@@ -59,20 +59,20 @@ collections:
             summary: "{{fields.credito}}"
             hint: "Se alternan con un fundido cuando no hay video. Usá fotogramas horizontales."
             fields:
-              - { name: foto, label: Imagen, widget: image }
+              - { name: foto, label: Imagen, widget: image, media_library: { config: { max_file_size: 3000000 } } }
               - { name: credito, label: Crédito (opcional), widget: string, required: false }
 
       - name: videoclips
         label: Videoclips
         file: content/videoclips.json
         fields:
-          - { name: playlist, label: Lista de YouTube (link o ID), widget: string, hint: "La sección «La lista completa» se actualiza sola desde esta lista." }
+          - { name: playlist, label: Lista de YouTube (link o ID), widget: string, hint: "Es el link «Ver la lista en YouTube» de la web." }
           - name: items
             label: Videoclips
             label_singular: videoclip
             widget: list
             summary: "{{fields.titulo}} — {{fields.artista}}"
-            hint: "Arrastrá para cambiar el orden. El primero marcado como destacado se muestra grande."
+            hint: "Arrastrá para cambiar el orden. Los destacados se muestran a pantalla completa (hasta 7); todos aparecen en la lista."
             fields:
               - { name: yt, label: Link de YouTube, widget: string, required: false }
               - { name: titulo, label: Título, widget: string }
@@ -80,7 +80,25 @@ collections:
               - { name: anio, label: Año, widget: string, required: false }
               - { name: rol, label: Tu rol, widget: string, required: false, default: "Dirección" }
               - { name: destacado, label: Destacado, widget: boolean, required: false, default: false }
-              - { name: foto, label: Imagen propia (opcional), widget: image, required: false, hint: "Si queda vacía se usa la miniatura de YouTube." }
+              - { name: foto, label: Imagen propia (opcional), widget: image, required: false, hint: "Si queda vacía se usa la miniatura de YouTube. Ideal 1920 px de ancho y menos de 1 MB.", media_library: { config: { max_file_size: 3000000 } } }
+              - { name: color, label: Color del proyecto, widget: color, required: false, allowInput: true, hint: "La web se tiñe con este color cuando aparece el trabajo. Elegilo de un fotograma." }
+              - { name: inicio, label: "Vista previa: arranca en el segundo", widget: string, required: false, hint: "Ej.: 45. Desde ahí se reproduce el video sin sonido en la portada. Vacío = 30." }
+              - name: clip
+                label: Clip corto para la portada (opcional)
+                widget: file
+                required: false
+                media_folder: /media/videos
+                public_folder: media/videos
+                hint: "mp4 sin audio, de 5 a 8 segundos, menos de 4 MB. Si lo subís, reemplaza la vista previa de YouTube."
+              - { name: texto, label: Historia del proyecto (opcional), widget: text, required: false }
+              - { name: creditos, label: Créditos, widget: text, required: false, hint: "Uno por línea. Ej.: Montaje: David Portillo" }
+              - name: fotogramas
+                label: Fotogramas del proyecto
+                label_singular: fotograma
+                widget: list
+                required: false
+                fields:
+                  - { name: foto, label: Foto, widget: image, media_library: { config: { max_file_size: 3000000 } } }
 
       - name: redes
         label: Trabajos para marcas
@@ -109,7 +127,41 @@ collections:
               - { name: titulo, label: Título, widget: string }
               - { name: cliente, label: Marca, influencer o evento, widget: string, required: false }
               - { name: tipo, label: Tipo, widget: select, options: ["Marcas", "Influencers", "Eventos"], default: "Marcas" }
-              - { name: poster, label: Portada (opcional), widget: image, required: false, hint: "Si queda vacía se usa el primer cuadro del clip." }
+              - { name: poster, label: Portada (opcional), widget: image, required: false, hint: "Si queda vacía se usa el primer cuadro del clip.", media_library: { config: { max_file_size: 3000000 } } }
+              - { name: poster2, label: Segundo fotograma (opcional), widget: image, required: false, hint: "Se alterna con la portada para darle movimiento.", media_library: { config: { max_file_size: 3000000 } } }
+
+      - name: cortos
+        label: Cortometrajes
+        file: content/cortos.json
+        fields:
+          - name: items
+            label: Cortometrajes
+            label_singular: corto
+            widget: list
+            summary: "{{fields.titulo}} ({{fields.anio}})"
+            fields:
+              - { name: yt, label: Link de YouTube (opcional), widget: string, required: false }
+              - { name: titulo, label: Título, widget: string }
+              - { name: anio, label: Año, widget: string, required: false }
+              - { name: sinopsis, label: Sinopsis, widget: text, required: false }
+              - { name: foto, label: Fotograma, widget: image, required: false, hint: "Si queda vacío se muestra una placa con el título.", media_library: { config: { max_file_size: 3000000 } } }
+
+      - name: color
+        label: Antes y después del color
+        file: content/color.json
+        fields:
+          - name: items
+            label: Comparaciones
+            label_singular: comparación
+            widget: list
+            required: false
+            summary: "{{fields.titulo}}"
+            hint: "El mismo cuadro sin colorizar y colorizado. La sección aparece en la web cuando hay al menos una."
+            fields:
+              - { name: titulo, label: Proyecto, widget: string }
+              - { name: antes, label: Cuadro sin colorizar, widget: image, media_library: { config: { max_file_size: 3000000 } } }
+              - { name: despues, label: Cuadro final, widget: image, media_library: { config: { max_file_size: 3000000 } } }
+
       - name: fotos
         label: Fotogramas y foto del estudio
         file: content/fotos.json
@@ -121,9 +173,9 @@ collections:
             summary: "{{fields.credito}}"
             hint: "Fotos horizontales (ideal 1920 px de ancho). Se recortan en formato cine 2.39:1. Arrastrá para ordenar."
             fields:
-              - { name: foto, label: Foto, widget: image }
+              - { name: foto, label: Foto, widget: image, media_library: { config: { max_file_size: 3000000 } } }
               - { name: credito, label: Texto debajo, widget: string, required: false, hint: "Ej.: Conquistarte — Rakson, Lourdes" }
-          - { name: estudio, label: "Foto de la sección \"El estudio\"", widget: image, required: false, hint: "Foto vertical u horizontal, mínimo 1200 px." }
+          - { name: estudio, label: "Foto de la sección \"El estudio\"", widget: image, required: false, hint: "Foto vertical u horizontal, mínimo 1200 px.", media_library: { config: { max_file_size: 3000000 } } }
           - { name: estudioTamanoMovil, label: "Foto del estudio en celular: tamaño", widget: select, options: ["Chica", "Mediana", "Grande"], default: "Grande", required: false, hint: "Chica = 60 % del ancho, Mediana = 80 %, Grande = ancho completo. Solo cambia en celulares y tablets." }
           - { name: estudioRecorteMovil, label: "Foto del estudio en celular: recorte", widget: select, options: ["Horizontal 16:9", "Cuadrado 1:1", "Vertical 4:5", "Sin recorte"], default: "Horizontal 16:9", required: false }
           - { name: estudioAlt, label: Descripción de la foto del estudio, widget: string, required: false, hint: "Para accesibilidad y Google. Ej.: David Portillo filmando en set." }
