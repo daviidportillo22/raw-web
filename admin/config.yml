@@ -143,7 +143,7 @@ collections:
             fields:
               - { name: nombre, label: Nombre, widget: string }
               - { name: contexto, label: Con quién o para quién, widget: string, required: false, hint: "Ej.: Para IDN Nutrition" }
-              - { name: instagram, label: Link del reel de Instagram, widget: string, required: false, hint: "En Instagram: Compartir → Copiar enlace. La cuenta tiene que ser pública." }
+              - { name: instagram, label: Link del reel de Instagram, widget: string, required: false, hint: "Abrí el reel en el navegador y copiá la dirección larga (instagram.com/reel/...). Con el link corto (/share/) el video se abre en Instagram en vez de verse acá." }
               - { name: foto, label: Fotograma vertical, widget: image, required: false, hint: "Si queda vacío se ve el nombre sobre un color.", media_library: { config: { max_file_size: 3000000 } } }
               - { name: foto2, label: Segundo fotograma (opcional), widget: image, required: false, media_library: { config: { max_file_size: 3000000 } } }
               - { name: usuario, label: Usuario de Instagram, widget: string, required: false, hint: "Ej.: @usuario" }

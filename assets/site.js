@@ -14,7 +14,7 @@ const url=c=>'trabajo.html?p='+c.slug;
 const tinta=h=>{const l=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);const L=.2126*l[0]+.7152*l[1]+.0722*l[2];return 1.05/(L+.05)>=(L+.05)/.05?'#ffffff':'#000000'};
 const tema=h=>{const r=document.documentElement.style;r.setProperty('--bg',h);r.setProperty('--ink',tinta(h))};
 /* imágenes: las de media/web tienen versión chica */
-const img=(src,{alt='',sizes='100vw',lazy=true,cls=''}={})=>{const w=/^\/?media\/web\/.+\.webp$/.test(src)&&!/\/(m-|david)/.test(src);
+const img=(src,{alt='',sizes='100vw',lazy=true,cls=''}={})=>{const w=/^\/?media\/web\/.+\.webp$/.test(src)&&!/\/(m-|inf-|david)/.test(src);
  return`<img src="${esc(src)}"${w?` srcset="${esc(src.replace(/\.webp$/,'-960.webp'))} 960w, ${esc(src)} 1920w" sizes="${sizes}"`:''} alt="${esc(alt)}"${lazy?' loading="lazy"':' fetchpriority="high"'} decoding="async"${cls?` class="${cls}"`:''}>`};
 const portada=(c,o={})=>c.foto?img(c.foto,o):c.id?`<img data-yt="${c.id}" src="https://i.ytimg.com/vi/${c.id}/${o.chica?'mqdefault':'maxresdefault'}.jpg" alt="${esc(o.alt||'')}" loading="lazy" decoding="async">`:'';
 /* si YouTube no tiene la miniatura grande devuelve una gris de 120 px: probamos la siguiente y, si no, placa con el título */
