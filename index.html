@@ -522,14 +522,15 @@ const reel=$('reel'),cr=$('credit'),pb=$('pause');let paused=reduce,onPause=()=>
 const setP=()=>{pb.classList.toggle('off',paused);pb.setAttribute('aria-label',paused?'Reproducir el fondo':'Pausar el fondo')};setP();
 pb.addEventListener('click',()=>{paused=!paused;setP();onPause(paused)});
 const vsrc=(matchMedia('(max-width:700px)').matches&&BN.videoMovil)||BN.video;
-const slides=()=>{const im=(BN.imagenes||[]).filter(x=>x&&x.foto);if(!im.length)im.push({foto:BN.poster||'img/f-smoke.webp'});
+const slides=solo=>{const im=solo?[]:(BN.imagenes||[]).filter(x=>x&&x.foto);if(!im.length)im.push({foto:BN.poster||'img/f-smoke.webp'});
  const add=k=>{if(reel.querySelector(`[data-i="${k}"]`))return;const t=document.createElement('template');t.innerHTML=`<img ${pic(im[k].foto,'(max-width:600px) 178vw, 100vw')} alt="" data-i="${k}"${k?'':' class="on" fetchpriority="high"'}>`;reel.prepend(t.content)};
  let cur=0;const cred=()=>{if(!reel.querySelector('iframe.on'))cr.textContent=im[cur].credito||''};add(0);cred();
  if(im.length>1){setTimeout(()=>add(1),1500);setInterval(()=>{if(paused||document.hidden||reel.querySelector('iframe.on'))return;const n=(cur+1)%im.length;add(n);const el=reel.querySelector(`[data-i="${n}"]`);if(!el.complete)return;reel.querySelector(`[data-i="${cur}"]`).classList.remove('on');el.classList.add('on');cur=n;cred();add((n+1)%im.length)},5200)}
  else if(!ytId(BN.youtube))pb.remove();
  return cred};
 const yb=ytId(BN.youtube);
-if(yb){const cred=slides();let f=null;
+if(yb){/* con reel, el banner es el reel: de espera, su póster y no las fotos */
+ const cred=slides(!!BN.poster);let f=null;
  const cmd=c=>{try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:c,args:[]}),'*')}catch(_){}};
  /* el video aparece solo cuando avanza de verdad; si no, quedan las fotos */
  const start=()=>{f=document.createElement('iframe');f.allow='autoplay; encrypted-media';f.title='';f.tabIndex=-1;f.src=`https://www.youtube-nocookie.com/embed/${yb}?autoplay=1&mute=1&loop=1&playlist=${yb}&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3&fs=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;

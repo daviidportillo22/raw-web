@@ -2,40 +2,46 @@
  "img/corto-miamor.webp": {
   "b": "media/opt/img-corto-miamor",
   "w": [
-   720
+   720,
+   740
   ]
  },
  "img/f-couple.webp": {
   "b": "media/opt/img-f-couple",
   "w": [
    720,
-   1280
+   1280,
+   1360
   ]
  },
  "img/f-hands.webp": {
   "b": "media/opt/img-f-hands",
   "w": [
    720,
-   1280
+   1280,
+   1360
   ]
  },
  "img/f-smoke.webp": {
   "b": "media/opt/img-f-smoke",
   "w": [
    720,
-   1280
+   1280,
+   1360
   ]
  },
  "img/vc-adrenalina.webp": {
   "b": "media/opt/img-vc-adrenalina",
   "w": [
-   720
+   720,
+   990
   ]
  },
  "img/vc-inspired.webp": {
   "b": "media/opt/img-vc-inspired",
   "w": [
-   720
+   720,
+   990
   ]
  },
  "media/0908-12-.jpg": {
@@ -58,14 +64,16 @@
   "b": "media/opt/17",
   "w": [
    720,
-   1280
+   1280,
+   1920
   ]
  },
  "media/captura-de-pantalla-91-.png": {
   "b": "media/opt/captura-de-pantalla-91",
   "w": [
    720,
-   1280
+   1280,
+   1360
   ]
  },
  "media/img_2972.jpg.jpeg": {
@@ -143,80 +151,100 @@
  "media/miniaturas/vc-all-eyes.jpg": {
   "b": "media/opt/vc-all-eyes",
   "w": [
-   720
+   720,
+   896
   ]
  },
  "media/miniaturas/vc-appearances.jpg": {
   "b": "media/opt/vc-appearances",
   "w": [
-   720
+   720,
+   1200
   ]
  },
  "media/miniaturas/vc-desapareciste.jpg": {
   "b": "media/opt/vc-desapareciste",
   "w": [
-   720
+   720,
+   1120
   ]
  },
  "media/miniaturas/vc-evo.jpg": {
   "b": "media/opt/vc-evo",
   "w": [
-   720
+   720,
+   1120
   ]
  },
  "media/miniaturas/vc-fantasy.jpg": {
   "b": "media/opt/vc-fantasy",
   "w": [
-   720
+   720,
+   1248
   ]
  },
  "media/miniaturas/vc-frosty.jpg": {
   "b": "media/opt/vc-frosty",
   "w": [
-   720
+   720,
+   1129
   ]
  },
  "media/miniaturas/vc-no-kiero-mas.jpg": {
   "b": "media/opt/vc-no-kiero-mas",
   "w": [
-   720
+   720,
+   1081
   ]
  },
  "media/miniaturas/vc-nsn.jpg": {
   "b": "media/opt/vc-nsn",
   "w": [
-   720
+   720,
+   1058
   ]
  },
  "media/miniaturas/vc-paciencia.jpg": {
   "b": "media/opt/vc-paciencia",
   "w": [
-   720
+   720,
+   988
   ]
  },
  "media/miniaturas/vc-quema.jpg": {
   "b": "media/opt/vc-quema",
   "w": [
-   720
+   720,
+   988
   ]
  },
  "media/miniaturas/vc-si-te-vas.jpg": {
   "b": "media/opt/vc-si-te-vas",
   "w": [
-   720
+   720,
+   933
+  ]
+ },
+ "media/reel-poster.jpg": {
+  "b": "media/opt/reel-poster",
+  "w": [
+   720,
+   1280
   ]
  },
  "media/whatsapp-image-2026-08-27-at-21.16.03.jpeg": {
   "b": "media/opt/whatsapp-image-2026-08-27-at-21-16-03",
   "w": [
    720,
-   1280
+   1280,
+   1600
   ]
  },
  "media/whatsapp-image-2026-12-02-at-23.38.38.jpeg": {
   "b": "media/opt/whatsapp-image-2026-12-02-at-23-38-38",
   "w": [
-   720
+   720,
+   937
   ]
  }
 }
