@@ -1,0 +1,222 @@
+{
+ "img/corto-miamor.webp": {
+  "b": "media/opt/img-corto-miamor",
+  "w": [
+   720
+  ]
+ },
+ "img/f-couple.webp": {
+  "b": "media/opt/img-f-couple",
+  "w": [
+   720,
+   1280
+  ]
+ },
+ "img/f-hands.webp": {
+  "b": "media/opt/img-f-hands",
+  "w": [
+   720,
+   1280
+  ]
+ },
+ "img/f-smoke.webp": {
+  "b": "media/opt/img-f-smoke",
+  "w": [
+   720,
+   1280
+  ]
+ },
+ "img/vc-adrenalina.webp": {
+  "b": "media/opt/img-vc-adrenalina",
+  "w": [
+   720
+  ]
+ },
+ "img/vc-inspired.webp": {
+  "b": "media/opt/img-vc-inspired",
+  "w": [
+   720
+  ]
+ },
+ "media/0908-12-.jpg": {
+  "b": "media/opt/0908-12",
+  "w": [
+   720,
+   1280,
+   2000
+  ]
+ },
+ "media/0908-25-.jpg": {
+  "b": "media/opt/0908-25",
+  "w": [
+   720,
+   1280,
+   2000
+  ]
+ },
+ "media/17.jpg": {
+  "b": "media/opt/17",
+  "w": [
+   720,
+   1280
+  ]
+ },
+ "media/captura-de-pantalla-91-.png": {
+  "b": "media/opt/captura-de-pantalla-91",
+  "w": [
+   720,
+   1280
+  ]
+ },
+ "media/img_2972.jpg.jpeg": {
+  "b": "media/opt/img-2972-jpg",
+  "w": [
+   720,
+   1280,
+   2000
+  ]
+ },
+ "media/intimidante-11-.jpg": {
+  "b": "media/opt/intimidante-11",
+  "w": [
+   720,
+   1280,
+   2000
+  ]
+ },
+ "media/miniaturas/amanda-rostro.jpg": {
+  "b": "media/opt/amanda-rostro",
+  "w": [
+   480,
+   900
+  ]
+ },
+ "media/miniaturas/boxeo-rostro.jpg": {
+  "b": "media/opt/boxeo-rostro",
+  "w": [
+   480,
+   900
+  ]
+ },
+ "media/miniaturas/crossfit-rostro.jpg": {
+  "b": "media/opt/crossfit-rostro",
+  "w": [
+   480,
+   900
+  ]
+ },
+ "media/miniaturas/gabi-rostro.jpg": {
+  "b": "media/opt/gabi-rostro",
+  "w": [
+   480,
+   900
+  ]
+ },
+ "media/miniaturas/hugo-rostro.jpg": {
+  "b": "media/opt/hugo-rostro",
+  "w": [
+   480,
+   900
+  ]
+ },
+ "media/miniaturas/lucas-rostro.jpg": {
+  "b": "media/opt/lucas-rostro",
+  "w": [
+   480,
+   900
+  ]
+ },
+ "media/miniaturas/nahu-rostro.jpg": {
+  "b": "media/opt/nahu-rostro",
+  "w": [
+   480,
+   900
+  ]
+ },
+ "media/miniaturas/proteina-rostro.jpg": {
+  "b": "media/opt/proteina-rostro",
+  "w": [
+   480,
+   900
+  ]
+ },
+ "media/miniaturas/vc-all-eyes.jpg": {
+  "b": "media/opt/vc-all-eyes",
+  "w": [
+   720
+  ]
+ },
+ "media/miniaturas/vc-appearances.jpg": {
+  "b": "media/opt/vc-appearances",
+  "w": [
+   720
+  ]
+ },
+ "media/miniaturas/vc-desapareciste.jpg": {
+  "b": "media/opt/vc-desapareciste",
+  "w": [
+   720
+  ]
+ },
+ "media/miniaturas/vc-evo.jpg": {
+  "b": "media/opt/vc-evo",
+  "w": [
+   720
+  ]
+ },
+ "media/miniaturas/vc-fantasy.jpg": {
+  "b": "media/opt/vc-fantasy",
+  "w": [
+   720
+  ]
+ },
+ "media/miniaturas/vc-frosty.jpg": {
+  "b": "media/opt/vc-frosty",
+  "w": [
+   720
+  ]
+ },
+ "media/miniaturas/vc-no-kiero-mas.jpg": {
+  "b": "media/opt/vc-no-kiero-mas",
+  "w": [
+   720
+  ]
+ },
+ "media/miniaturas/vc-nsn.jpg": {
+  "b": "media/opt/vc-nsn",
+  "w": [
+   720
+  ]
+ },
+ "media/miniaturas/vc-paciencia.jpg": {
+  "b": "media/opt/vc-paciencia",
+  "w": [
+   720
+  ]
+ },
+ "media/miniaturas/vc-quema.jpg": {
+  "b": "media/opt/vc-quema",
+  "w": [
+   720
+  ]
+ },
+ "media/miniaturas/vc-si-te-vas.jpg": {
+  "b": "media/opt/vc-si-te-vas",
+  "w": [
+   720
+  ]
+ },
+ "media/whatsapp-image-2026-08-27-at-21.16.03.jpeg": {
+  "b": "media/opt/whatsapp-image-2026-08-27-at-21-16-03",
+  "w": [
+   720,
+   1280
+  ]
+ },
+ "media/whatsapp-image-2026-12-02-at-23.38.38.jpeg": {
+  "b": "media/opt/whatsapp-image-2026-12-02-at-23-38-38",
+  "w": [
+   720
+  ]
+ }
+}
