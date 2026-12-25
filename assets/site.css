@@ -110,6 +110,18 @@ button{font:inherit;color:inherit}
 .shotdeal .price{font-weight:800;font-stretch:125%;letter-spacing:-.05em;line-height:.85;white-space:nowrap;font-size:clamp(56px,16.4vw,330px);margin-left:-.04em}
 .shotdeal .top,.shotdeal .bot{display:flex;flex-wrap:wrap;gap:24px 56px;align-items:end;justify-content:space-between}
 
+/* influencers */
+.collabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(16px,3vw,48px);align-items:start}
+.collab{display:grid;gap:4px;padding:0;border:0;background:none;text-align:left;cursor:pointer;max-width:620px}
+.collab .v{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--c);color:#fff;margin-bottom:12px}
+.collab .v>img,.collab .v>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.collab .v:not(.sin)::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.collab .v.sin{color:var(--ci)}
+.collab .nm{position:absolute;z-index:1;inset:auto 24px 24px}
+.collab h3{white-space:nowrap;line-height:.88}.collab h3 span{display:block}
+.collab .p2{clip-path:inset(0 0 100%);transition:clip-path .7s .8s var(--open)}.collab.alt .p2{clip-path:inset(0)}
+@media(min-width:901px){.collab:nth-child(even){margin-top:9vw;justify-self:end}.collab{width:100%}}
+
 /* marcas */
 .reels{display:flex;align-items:flex-start;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
 .reels::-webkit-scrollbar,.stills::-webkit-scrollbar{display:none}

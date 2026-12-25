@@ -1,7 +1,7 @@
 (async()=>{const R=RAW,E=R.esc,$=i=>document.getElementById(i);
 R.menu();
 try{sessionStorage.setItem('raw-intro','1')}catch(_){}
-const [bn,vc,rd,ft,cs,co]=await Promise.all(['banner','videoclips','redes','fotos','cortos','color'].map(R.get));
+const [bn,vc,rd,ft,cs,co,nf]=await Promise.all(['banner','videoclips','redes','fotos','cortos','color','influencers'].map(R.get));
 const suave=R.reduce?'auto':'smooth';
 
 /* inicio */
@@ -53,9 +53,22 @@ const L=R.obras(vc);
 const lb=$('lb'),abrir=(html,t,vert)=>{lb.classList.toggle('vert',!!vert);$('lbVid').innerHTML=html;$('lbT').textContent=t||'';lb.showModal()};
 lb.addEventListener('close',()=>{$('lbVid').innerHTML=''});lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});$('lbX').addEventListener('click',()=>lb.close());
 
+const did=v=>{const m=String(v||'').match(/(?:\/d\/|[?&]id=)([\w-]{20,})/);return m?m[1]:''};
+
+/* influencers: cada colaboración aparece cuando tiene su video (link de Instagram, Drive o archivo) */
+{const ig=v=>{const m=String(v||'').match(/instagram\.com\/(?:[\w.]+\/)?(?:reels?|p|tv)\/([\w-]+)/);return m?m[1]:''};
+ const N=((nf&&nf.items)||[]).filter(x=>x&&x.nombre).map(x=>({...x,ig:ig(x.instagram),d:did(x.drive)})).filter(x=>x.ig||x.d||x.video);
+ if(!N.length)$('influencers').remove();else{$('influencers').hidden=false;$('navInflu').hidden=false;
+ const col=x=>/^#[0-9a-f]{6}$/i.test(x.color||'')?x.color:'#d6336c';
+ $('collabs').innerHTML=N.map((x,k)=>`<button type="button" class="collab" data-k="${k}" style="--c:${col(x)};--ci:${R.tinta(col(x))}" aria-label="Ver el video con ${E(x.nombre)}"><div class="v${x.foto||x.video?'':' sin'}">${x.video?`<video muted loop playsinline preload="none" ${x.foto?`poster="${E(x.foto)}"`:''} src="${E(x.video)}"></video>`:(x.foto?R.img(x.foto,{sizes:'(min-width:901px) 45vw, 100vw'}):'')+(x.foto&&x.foto2?R.img(x.foto2,{cls:'p2'}):'')}<div class="nm"><h3>${E(x.nombre).split(/\s+/).map(p=>`<span>${p}</span>`).join('')}</h3></div></div><span class="credits">${E(x.contexto||'')}</span>${x.usuario||x.seguidores?`<span class="soft">${E([x.usuario,x.seguidores].filter(Boolean).join(', '))}</span>`:''}</button>`).join('');
+ document.querySelectorAll('.collab h3').forEach(h=>R.ajustar(h,()=>innerWidth*(innerWidth>900?.12:.24)));
+ if(!R.reduce){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');e.target.classList.toggle('alt',e.isIntersecting);if(v)e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.6});document.querySelectorAll('.collab').forEach(c=>io.observe(c))}
+ $('collabs').addEventListener('click',e=>{const b=e.target.closest('.collab');if(!b)return;const x=N[+b.dataset.k],t=E('Video con '+x.nombre);
+  abrir(x.video?`<video controls autoplay playsinline src="${E(x.video)}"></video>`:x.d?`<iframe src="https://drive.google.com/file/d/${x.d}/preview" title="${t}" allow="autoplay; fullscreen" allowfullscreen></iframe>`:`<iframe src="https://www.instagram.com/reel/${x.ig}/embed/" title="${t}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen style="background:#fff"></iframe>`,x.nombre,true)})}
+}
+
 /* marcas */
-{const did=v=>{const m=String(v||'').match(/(?:\/d\/|[?&]id=)([\w-]{20,})/);return m?m[1]:''};
- const M=((rd&&rd.items)||[]).map(r=>r&&{...r,d:did(r.drive)||(/drive\.google\./.test(r.video||'')?did(r.video):'')}).filter(r=>r&&(r.d||r.video));
+{ const M=((rd&&rd.items)||[]).map(r=>r&&{...r,d:did(r.drive)||(/drive\.google\./.test(r.video||'')?did(r.video):'')}).filter(r=>r&&(r.d||r.video));
  if(!M.length){$('redes').remove();$('navRedes').remove()}else{
  const rl=$('reels'),ch=$('chips'),tipos=[...new Set(M.map(r=>r.tipo).filter(Boolean))];
  if(tipos.length>1)ch.innerHTML=['Todos',...tipos].map((t,k)=>`<button type="button" aria-pressed="${!k}">${E(t)}</button>`).join('');else ch.remove();

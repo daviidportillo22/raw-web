@@ -7,6 +7,7 @@ Panel para editar la web: **tuweb.netlify.app/admin**
 - **Videoclips:** link de YouTube, título, artista, año, rol, imagen, color, créditos y fotogramas. Se ordenan arrastrando. Los **destacados** (hasta 7) se ven a pantalla completa; todos aparecen en la lista y tienen su propia página para compartir.
 - **Antes y después del color:** el mismo cuadro sin colorizar y colorizado. La sección aparece cuando cargás el primero.
 - **Contenido para redes:** videos verticales de menos de 1 minuto (influencers, marcas, eventos).
+- **Influencers:** nombre, link del reel de Instagram y fotograma. Cada colaboración aparece cuando tiene su video.
 - **Cortometrajes:** link, título, año, sinopsis, imagen.
 
 Cada vez que tocás **Publicar**, Netlify actualiza la web en uno o dos minutos.

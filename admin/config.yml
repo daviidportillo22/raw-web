@@ -130,6 +130,28 @@ collections:
               - { name: poster, label: Portada (opcional), widget: image, required: false, hint: "Si queda vacía se usa el primer cuadro del clip.", media_library: { config: { max_file_size: 3000000 } } }
               - { name: poster2, label: Segundo fotograma (opcional), widget: image, required: false, hint: "Se alterna con la portada para darle movimiento.", media_library: { config: { max_file_size: 3000000 } } }
 
+      - name: influencers
+        label: Influencers
+        file: content/influencers.json
+        fields:
+          - name: items
+            label: Colaboraciones
+            label_singular: colaboración
+            widget: list
+            summary: "{{fields.nombre}}"
+            hint: "Cada colaboración aparece en la web cuando tiene su video: link de Instagram, link de Drive o archivo."
+            fields:
+              - { name: nombre, label: Nombre, widget: string }
+              - { name: contexto, label: Con quién o para quién, widget: string, required: false, hint: "Ej.: Para IDN Nutrition" }
+              - { name: instagram, label: Link del reel de Instagram, widget: string, required: false, hint: "En Instagram: Compartir → Copiar enlace. La cuenta tiene que ser pública." }
+              - { name: foto, label: Fotograma vertical, widget: image, required: false, hint: "Si queda vacío se ve el nombre sobre un color.", media_library: { config: { max_file_size: 3000000 } } }
+              - { name: foto2, label: Segundo fotograma (opcional), widget: image, required: false, media_library: { config: { max_file_size: 3000000 } } }
+              - { name: usuario, label: Usuario de Instagram, widget: string, required: false, hint: "Ej.: @usuario" }
+              - { name: seguidores, label: Seguidores (opcional), widget: string, required: false, hint: "Ej.: 500 mil seguidores" }
+              - { name: color, label: Color, widget: color, required: false, allowInput: true }
+              - { name: drive, label: Link de Google Drive (opcional), widget: string, required: false }
+              - { name: video, label: Clip liviano en mp4 (opcional), widget: file, required: false, media_folder: /media/videos, public_folder: media/videos, hint: "Menos de 10 MB. Si lo subís, se reproduce solo en la portada." }
+
       - name: cortos
         label: Cortometrajes
         file: content/cortos.json
