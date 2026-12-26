@@ -1,7 +1,7 @@
 (async()=>{const R=RAW,E=R.esc,$=i=>document.getElementById(i);
 R.menu();
 try{sessionStorage.setItem('raw-intro','1')}catch(_){}
-const [bn,vc,rd,ft,cs,co,nf]=await Promise.all(['banner','videoclips','redes','fotos','cortos','color','influencers'].map(R.get));
+const [bn,vc,rd,ft,co,nf]=await Promise.all(['banner','videoclips','redes','fotos','color','influencers'].map(R.get));
 const suave=R.reduce?'auto':'smooth';
 
 /* inicio */
@@ -49,7 +49,7 @@ const L=R.obras(vc);
   ix.addEventListener('mouseover',ver);ix.addEventListener('focusin',ver);ix.addEventListener('mouseleave',no);ix.addEventListener('focusout',no)}
 }
 
-/* visor para clips de marcas y cortos */
+/* visor para clips de marcas */
 const lb=$('lb'),abrir=(html,t,vert)=>{lb.classList.toggle('vert',!!vert);$('lbVid').innerHTML=html;$('lbT').textContent=t||'';lb.showModal()};
 lb.addEventListener('close',()=>{$('lbVid').innerHTML=''});lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});$('lbX').addEventListener('click',()=>lb.close());
 
@@ -97,13 +97,6 @@ const did=v=>{const m=String(v||'').match(/(?:\/d\/|[?&]id=)([\w-]{20,})/);retur
  st.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();ir(d)}})}
 }
 
-/* cortos */
-{const C=((cs&&cs.items)||[]).filter(x=>x&&x.titulo);
- if(!C.length){$('cortos').remove();$('navCortos').remove()}else{
- $('films').innerHTML=C.map((c,k)=>{const id=R.ytId(c.yt),s=c.foto?R.img(c.foto,{alt:`Fotograma de ${c.titulo}`,sizes:'(min-width:901px) 58vw, 100vw'}):`<span${id?'':' aria-hidden="true"'}>${E(c.titulo)}</span>`;
-  return`<article class="film"><${id?'button type="button"':'div'} class="pic${c.foto?'':' txt'}"${id?` data-k="${k}" aria-label="Ver ${E(c.titulo)}"`:''}>${s}</${id?'button':'div'}><div><h3>${E(c.titulo)}</h3><p class="soft">${E(c.anio||'')}</p><p style="margin-top:10px;max-width:34em">${E(c.sinopsis||'')}</p></div></article>`}).join('');
- $('films').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=C[+b.dataset.k];abrir(`<iframe src="https://www.youtube-nocookie.com/embed/${R.ytId(c.yt)}?autoplay=1&rel=0" title="${E(c.titulo)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`,c.titulo)})}
-}
 
 /* estudio */
 {const F=ft||{},p=document.querySelector('#estudio .pic'),tm={Chica:'s',Mediana:'m',Grande:'l'}[F.estudioTamanoMovil]||'l',rc={'Horizontal 16:9':'h','Cuadrado 1:1':'q','Vertical 4:5':'v','Sin recorte':'o'}[F.estudioRecorteMovil]||'h';

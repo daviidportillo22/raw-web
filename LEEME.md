@@ -8,7 +8,6 @@ Panel para editar la web: **tuweb.netlify.app/admin**
 - **Antes y después del color:** el mismo cuadro sin colorizar y colorizado. La sección aparece cuando cargás el primero.
 - **Contenido para redes:** videos verticales de menos de 1 minuto (influencers, marcas, eventos).
 - **Influencers:** nombre, link del reel de Instagram y fotograma. Cada colaboración aparece cuando tiene su video.
-- **Cortometrajes:** link, título, año, sinopsis, imagen.
 
 Cada vez que tocás **Publicar**, Netlify actualiza la web en uno o dos minutos.
 Para sumar un trabajo nuevo, agregalo en **Videoclips**: la web no lo toma sola de la lista de YouTube.

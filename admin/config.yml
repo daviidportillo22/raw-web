@@ -153,22 +153,6 @@ collections:
               - { name: video, label: Video completo en mp4 (opcional), widget: file, required: false, media_folder: /media/videos, public_folder: media/videos, hint: "Menos de 10 MB. Se abre con sonido al tocar la portada." }
               - { name: adelanto, label: Adelanto corto en mp4 (opcional), widget: file, required: false, media_folder: /media/videos, public_folder: media/videos, hint: "Unos 7 segundos, menos de 1 MB. Se reproduce solo y sin sonido." }
 
-      - name: cortos
-        label: Cortometrajes
-        file: content/cortos.json
-        fields:
-          - name: items
-            label: Cortometrajes
-            label_singular: corto
-            widget: list
-            summary: "{{fields.titulo}} ({{fields.anio}})"
-            fields:
-              - { name: yt, label: Link de YouTube (opcional), widget: string, required: false }
-              - { name: titulo, label: Título, widget: string }
-              - { name: anio, label: Año, widget: string, required: false }
-              - { name: sinopsis, label: Sinopsis, widget: text, required: false }
-              - { name: foto, label: Fotograma, widget: image, required: false, hint: "Si queda vacío se muestra una placa con el título.", media_library: { config: { max_file_size: 3000000 } } }
-
       - name: color
         label: Antes y después del color
         file: content/color.json
