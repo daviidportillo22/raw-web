@@ -1,10 +1,10 @@
 {
   "titulo": "Diferenciate. Dejá tu marca.",
   "bajada": "Dirigimos, filmamos y editamos videoclips y contenido para artistas y marcas que necesitan una imagen propia.",
-  "youtube": "https://www.youtube.com/watch?v=epwtx60bTe0",
-  "video": "",
-  "videoMovil": "",
-  "poster": "media/reel-poster.jpg",
+  "youtube": "",
+  "video": "media/videos/reel-raw-1080.mp4",
+  "videoMovil": "media/videos/reel-raw-720.mp4",
+  "poster": "media/reel-raw-poster.webp",
   "imagenes": [
     {
       "foto": "media/0908-12-.jpg",
