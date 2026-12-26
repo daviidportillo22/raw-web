@@ -246,5 +246,82 @@
    720,
    937
   ]
+ },
+ "img/vc-fantasy.webp": {
+  "b": "media/opt/img-vc-fantasy",
+  "w": [
+   720,
+   990
+  ]
+ },
+ "img/vc-appearances.webp": {
+  "b": "media/opt/img-vc-appearances",
+  "w": [
+   720,
+   990
+  ]
+ },
+ "img/vc-desapareciste.webp": {
+  "b": "media/opt/img-vc-desapareciste",
+  "w": [
+   720,
+   990
+  ]
+ },
+ "media/amanda-1.jpg": {
+  "b": "media/opt/amanda-1",
+  "w": [
+   480,
+   900
+  ]
+ },
+ "media/crossfit-2.jpg": {
+  "b": "media/opt/crossfit-2",
+  "w": [
+   480,
+   900
+  ]
+ },
+ "media/gabi-1.jpg": {
+  "b": "media/opt/gabi-1",
+  "w": [
+   480,
+   900
+  ]
+ },
+ "media/proteina-2.jpg": {
+  "b": "media/opt/proteina-2",
+  "w": [
+   480,
+   900
+  ]
+ },
+ "media/boxeo-2.jpg": {
+  "b": "media/opt/boxeo-2",
+  "w": [
+   480,
+   900
+  ]
+ },
+ "media/hugo-1.jpg": {
+  "b": "media/opt/hugo-1",
+  "w": [
+   480,
+   900
+  ]
+ },
+ "media/lucas-1.jpg": {
+  "b": "media/opt/lucas-1",
+  "w": [
+   480,
+   900
+  ]
+ },
+ "media/nahu-2.jpg": {
+  "b": "media/opt/nahu-2",
+  "w": [
+   480,
+   900
+  ]
  }
 }

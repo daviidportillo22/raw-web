@@ -353,7 +353,7 @@ footer img{width:110px}
  <div class="tx">
   <div><h2 class="md" id="oneshot">Videoclip One Shot</h2><p class="sub">Para artistas que quieren lanzar ya.</p>
    <ul class="specs"><li>Filmación en 4K</li><li>Edición y color cinematográfico</li><li>Listo en menos de 5 días</li></ul></div>
-  <div><p class="mute">Desde</p><p class="big price">$190.000</p><a class="btn go" href="https://wa.me/5491127790355?text=Hola%20RAW%2C%20quiero%20reservar%20un%20Videoclip%20One%20Shot." target="_blank" rel="noopener">Reservar fecha</a></div>
+  <div><p class="mute">Desde</p><p class="big price">$250.000</p><a class="btn go" href="https://wa.me/5491127790355?text=Hola%20RAW%2C%20quiero%20reservar%20un%20Videoclip%20One%20Shot." target="_blank" rel="noopener">Reservar fecha</a></div>
  </div>
 </section>
 
@@ -542,7 +542,7 @@ CLIPS.sort((x,y)=>(y.destacado?1:0)-(x.destacado?1:0));
 const hasFeat=!!(CLIPS[0]&&CLIPS[0].destacado),SHOW=hasFeat?6:5,MOB=4;
 const span=j=>{const n=CLIPS.length-(hasFeat?1:0),full=n-n%5;if(j<full)return j%5<2?6:4;return {1:12,2:6,3:4,4:6}[n%5]}; /* filas de 2 y de 3, sin huecos al final */
 const card=(c,k,cls,sizes)=>{const f=cls.includes('feat'),src=c.foto||(c.id?`https://i.ytimg.com/vi/${c.id}/hqdefault.jpg`:''),T=c.id?'button':'div',pl=c.id?'<span class="play" aria-hidden="true"></span>':'';
- return `<${T}${c.id?' type="button"':''} class="card ${cls}" data-k="${k}"><div class="shot${src?'':' noimg'}" data-t="${esc(c.titulo)}">${src?`<img ${pic(src,sizes)} alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')">`:''}${f?'':pl}</div>${f?'<div class="tx">':''}<h3>${esc(c.titulo)}</h3><span class="who">${esc([c.artista,c.anio].filter(Boolean).join(', '))}</span><span class="role">${esc(String(c.rol||'').replace(/ · /g,', '))}</span>${f?pl+'</div>':''}</${T}>`};
+ return `<${T}${c.id?' type="button"':''} class="card ${cls}" data-k="${k}"><div class="shot${src?'':' noimg'}" data-t="${esc(c.titulo)}">${src?`<img ${c.foto?pic(src,sizes):`src="${src}" srcset="${src} 480w, ${src.replace('hqdefault','maxresdefault')} 1280w" sizes="${sizes}"`} alt="" loading="lazy" onerror="if(this.srcset)this.removeAttribute('srcset');else this.parentNode.classList.add('noimg')">`:''}${f?'':pl}</div>${f?'<div class="tx">':''}<h3>${esc(c.titulo)}</h3><span class="who">${esc([c.artista,c.anio].filter(Boolean).join(', '))}</span><span class="role">${esc(String(c.rol||'').replace(/ · /g,', '))}</span>${f?pl+'</div>':''}</${T}>`};
 $('clips').innerHTML=CLIPS.map((c,k)=>{const f=hasFeat&&k===0,s=f?0:span(k-(hasFeat?1:0));return card(c,k,(f?'feat':'s'+s)+(k>=SHOW?' extra hide':'')+(k>=MOB?' m-off':''),f?'100vw':s===12?'92vw':`(max-width:600px) 92vw, (max-width:900px) 46vw, ${s===6?46:30}vw`)}).join('');
 if(CLIPS.length>MOB)$('clipsCar').innerHTML='<h3 class="md" style="font-size:32px">Más videoclips</h3><div class="row">'+CLIPS.slice(MOB).map((c,j)=>card(c,j+MOB,'','76vw')).join('')+'</div>';
 else $('clipsCar').remove();
