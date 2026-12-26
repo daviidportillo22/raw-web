@@ -150,7 +150,8 @@ collections:
               - { name: seguidores, label: Seguidores (opcional), widget: string, required: false, hint: "Ej.: 500 mil seguidores" }
               - { name: color, label: Color, widget: color, required: false, allowInput: true }
               - { name: drive, label: Link de Google Drive (opcional), widget: string, required: false }
-              - { name: video, label: Clip liviano en mp4 (opcional), widget: file, required: false, media_folder: /media/videos, public_folder: media/videos, hint: "Menos de 10 MB. Si lo subís, se reproduce solo en la portada." }
+              - { name: video, label: Video completo en mp4 (opcional), widget: file, required: false, media_folder: /media/videos, public_folder: media/videos, hint: "Menos de 10 MB. Se abre con sonido al tocar la portada." }
+              - { name: adelanto, label: Adelanto corto en mp4 (opcional), widget: file, required: false, media_folder: /media/videos, public_folder: media/videos, hint: "Unos 7 segundos, menos de 1 MB. Se reproduce solo y sin sonido." }
 
       - name: cortos
         label: Cortometrajes

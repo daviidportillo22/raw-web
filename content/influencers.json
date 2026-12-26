@@ -7,10 +7,11 @@
       "seguidores": "",
       "instagram": "https://www.instagram.com/reel/DhHEEDduQmj/",
       "drive": "",
-      "video": "",
+      "video": "media/videos/juju.mp4",
       "foto": "media/web/inf-juju.webp",
       "foto2": "",
-      "color": "#d6336c"
+      "color": "#d6336c",
+      "adelanto": "media/videos/juju-adelanto.mp4"
     },
     {
       "nombre": "OKY",
@@ -19,10 +20,11 @@
       "seguidores": "",
       "instagram": "https://www.instagram.com/reel/DhOUymMKHu4/",
       "drive": "",
-      "video": "",
+      "video": "media/videos/oky.mp4",
       "foto": "media/web/inf-oky.webp",
       "foto2": "",
-      "color": "#1f5fd0"
+      "color": "#1f5fd0",
+      "adelanto": "media/videos/oky-adelanto.mp4"
     }
   ]
 }
