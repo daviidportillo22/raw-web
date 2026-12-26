@@ -44,7 +44,7 @@ collections:
             required: false
             media_folder: /media/videos
             public_folder: media/videos
-            hint: "mp4 sin audio, de 10 a 20 segundos, 1080p. Si queda vacío se alternan las imágenes."
+            hint: "mp4 (H.264) sin audio, 1080p, menos de 25 MB. Es lo que carga más rápido. Para que se vea, dejá vacío el link de YouTube."
           - name: videoMovil
             label: Video para celular (vertical, opcional)
             widget: file

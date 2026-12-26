@@ -1,33 +1,33 @@
 {
   "titulo": "Diferenciate. Dejá tu marca.",
   "bajada": "Dirigimos, filmamos y editamos videoclips y contenido para artistas y marcas que necesitan una imagen propia.",
-  "youtube": "https://www.youtube.com/watch?v=8103Ma2K_L0",
-  "video": "",
-  "videoMovil": "",
-  "poster": "img/f-smoke.webp",
+  "youtube": "",
+  "video": "media/videos/reel-raw-1080.mp4",
+  "videoMovil": "media/videos/reel-raw-720.mp4",
+  "poster": "media/reel-raw-poster.webp",
   "imagenes": [
     {
-      "foto": "media/web/venven.webp",
+      "foto": "media/0908-12-.jpg",
       "credito": "Ven Ven — Italika (2026)"
     },
     {
-      "foto": "media/web/conquistarte.webp",
+      "foto": "media/img_2972.jpg.jpeg",
       "credito": "Conquistarte — Rakson, Lourdes (2026)"
     },
     {
-      "foto": "media/web/frosty.webp",
+      "foto": "media/captura-de-pantalla-91-.png",
       "credito": "Frosty — Yuno_Desayuno (2026)"
     },
     {
-      "foto": "media/web/appearances.webp",
+      "foto": "media/17.jpg",
       "credito": "Appearances — Spacesoul ft Cami PCQ"
     },
     {
-      "foto": "media/web/intimidante.webp",
+      "foto": "media/intimidante-11-.jpg",
       "credito": "No quiere conmigo — Intimidante (2026)"
     },
     {
-      "foto": "media/web/paciencia.webp",
+      "foto": "media/0908-25-.jpg",
       "credito": "Paciencia — Italika (2026)"
     }
   ]
